@@ -1,0 +1,5 @@
+node_modules/
+# Local test copy of the data. Never commit it: it contains client information.
+data/
+*-service-account*.json
+*firebase-adminsdk*.json

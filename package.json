@@ -1,0 +1,10 @@
+{
+  "name": "accounting-support-hub",
+  "private": true,
+  "type": "module",
+  "description": "Support Hub data sync (Rocketlane to Firebase)",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}

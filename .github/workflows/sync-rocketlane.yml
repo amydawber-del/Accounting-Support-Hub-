@@ -1,0 +1,45 @@
+name: Sync Rocketlane data
+
+on:
+  schedule:
+    # Twice an hour, at 7 and 37 minutes past (times are UTC).
+    # Why not on the hour: GitHub delays or silently drops scheduled runs most
+    # often at :00, when everyone's jobs fire at once. The old '*/45' actually
+    # meant ":00 and :45", so one of its two slots was the worst time of the hour.
+    # Why twice: GitHub treats schedules as "best effort", so a second slot means
+    # the Hub still refreshes at least hourly even if one run gets dropped.
+    - cron: '7,37 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+# Never let two syncs run at once (they'd both try to push and one would fail).
+concurrency:
+  group: rocketlane-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The data is saved into Firebase, where only signed-in Street Group and
+      # Agent Software accounts can read it. It is no longer committed to the
+      # repo or published as a public file, so there is nothing to push here.
+      - name: Run Rocketlane sync
+        env:
+          ROCKETLANE_API_KEY: ${{ secrets.ROCKETLANE_API_KEY }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/sync-rocketlane.js

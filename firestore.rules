@@ -1,0 +1,28 @@
+rules_version = '2';
+
+// Support Hub data rules.
+//
+// Read:  only a signed-in Google account whose email is verified and ends in
+//        @agentsoftware.net or @street.co.uk.
+// Write: nobody from a browser. The Rocketlane sync saves the data using a
+//        service account, which bypasses these rules.
+// Everything else in the database stays closed.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isCompanyAccount() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower().matches('.*@(agentsoftware\\.net|street\\.co\\.uk)$');
+    }
+
+    match /supportHub/{doc} {
+      allow read: if isCompanyAccount();
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

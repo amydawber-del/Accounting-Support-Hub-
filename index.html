@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All clients | Street Support Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22%230C0D17%22%20role%3D%22img%22%20aria-label%3D%22Street%22%3E%3Cpath%20d%3D%22M9.89%2C63.02c.36%2C0%2C.66.28.71.63.94%2C6.92%2C6.49%2C11.28%2C15.32%2C11.28%2C9.92%2C0%2C14.75-3.33%2C14.75-10.17%2C0-5.05-3.2-7.88-10.71-9.46l-9.52-2.05c-12.5-2.68-18.33-8.68-18.33-18.84%2C0-11.99%2C8.94-19.14%2C23.91-19.14%2C13.84%2C0%2C23.3%2C7.2%2C24.44%2C19.85.03.41-.3.78-.73.78l-9.09-.03c-.36%2C0-.68-.3-.71-.66-.66-6.06-5.93-10.05-14.09-10.05s-12.78%2C3.11-12.78%2C9.24c0%2C2.72%2C1.04%2C6.56%2C10.15%2C8.53l8.86%2C1.87c12.78%2C2.67%2C19.56%2C9.55%2C19.56%2C19.97%2C0%2C12.34-9.85%2C19.99-25.68%2C19.99S.36%2C77.27%2C0%2C63.83C0%2C63.43.31%2C63.1.73%2C63.08l9.17-.08-.02.02Z%22/%3E%3Cpath%20d%3D%22M76.06%2C56.28v-29.54c0-.4-.33-.73-.73-.73h-11.89c-.4%2C0-.73-.33-.73-.73v-8.45c0-.4.33-.73.73-.73h35.83c.4%2C0%2C.73.33.73.73v8.46c0%2C.4-.33.73-.73.73h-11.82c-.4%2C0-.73.33-.73.73v29.54c0%2C.4-.33.73-.73.73h-9.21c-.4%2C0-.73-.33-.73-.73h-.02l.02-.02Z%22/%3E%3Cpath%20d%3D%22M95.54%2C73.96h-27.37c-.41%2C0-.75.33-.75.75v8.43c0%2C.41.33.75.75.75h27.37c.41%2C0%2C.75-.33.75-.75v-8.43c0-.41-.33-.75-.75-.75Z%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0C0D17">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+/* =====================================================================
+   STREET SUPPORT HUB, themed on the myStreet design system:
+   white top navigation with the Street logo, #f5f5f5 page, white cards,
+   Italian Plate headings, Nunito body text, indigo as the single accent.
+   ===================================================================== */
+:root{
+  /* myStreet design system tokens: near-greyscale surfaces with one indigo accent */
+  --ink:#171717; --ink-text:#334155; --ink-muted:#737373;
+  --page:#f5f5f5; --fill:#f4f4f5; --fill-2:#f4f4f5; --white:#FFFFFF;
+  --line:#e5e5e5; --line-strong:#d4d4d8;
+  --text:#171717; --text-2:#334155; --muted:#737373; --faint:#a1a1aa;
+  --purple:#4f46e5; --purple-hover:#4338ca; --purple-tint:#eef2ff; --purple-tint-2:#e0e7ff; --purple-line:#c7d2fe;
+  --teal:#026568; --teal-bg:#E5EFEF; --teal-line:#B9D6D7;
+  --amber:#8A5300; --amber-bg:#FBF0DA; --amber-line:#F1D59A;
+  --red:#B42339; --red-bg:#FBE9EC; --red-line:#F1C1CA;
+  --blue:#2848A8; --blue-bg:#E8EEFB; --blue-line:#C3D1F4;
+  --orange:#9A3B0C; --orange-bg:#FDEBDD; --orange-line:#F4C9A8;
+  --stone:#5E5240; --stone-bg:#F2EFE9; --stone-line:#DDD6C8;
+  --sky:#0B4A66; --sky-bg:#E0F0F8; --sky-line:#9FCFE6;
+
+  --font:'Nunito', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --head:'Italian Plate No2 Expanded', 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  --radius-sm:4px; --radius-md:8px; --radius-lg:12px; --radius-xl:12px;
+  --shadow-card:0 1px 3px 0 rgb(0 0 0 / .08), 0 1px 2px -1px rgb(0 0 0 / .08);
+  --shadow-card-hover:0 4px 6px -1px rgb(0 0 0 / .08), 0 2px 4px -2px rgb(0 0 0 / .08);
+  --shadow-lg:0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+  --nav-h:64px;
+}
+@font-face{font-family:'Italian Plate No2 Expanded'; src:url('assets/fonts/ItalianPlateNo2Expanded-Regular.ttf') format('truetype'); font-weight:400; font-display:swap;}
+@font-face{font-family:'Italian Plate No2 Expanded'; src:url('assets/fonts/ItalianPlateNo2Expanded-Medium.ttf') format('truetype'); font-weight:500; font-display:swap;}
+@font-face{font-family:'Italian Plate No2 Expanded'; src:url('assets/fonts/ItalianPlateNo2Expanded-Demibold.ttf') format('truetype'); font-weight:600; font-display:swap;}
+@font-face{font-family:'Italian Plate No2 Expanded'; src:url('assets/fonts/ItalianPlateNo2Expanded-Bold.ttf') format('truetype'); font-weight:700; font-display:swap;}
+
+*{box-sizing:border-box;}
+html,body{margin:0;}
+body{background:var(--page); color:var(--text-2); font-family:var(--font); font-size:14px; line-height:20px; -webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{color:var(--text); margin:0; font-family:var(--head); letter-spacing:-.005em;}
+a{color:var(--purple); text-decoration:none;}
+a:hover{text-decoration:underline;}
+button,input,select{font-family:inherit;}
+:focus-visible{outline:2px solid var(--purple); outline-offset:2px; border-radius:4px;}
+
+/* ---------- shell: top navigation ---------- */
+#app-content{display:none; min-height:100vh;}
+.nav{position:sticky; top:0; z-index:300; background:#fff; border-bottom:1px solid var(--line);}
+.nav-inner{max-width:1280px; margin:0 auto; height:var(--nav-h); padding:0 32px; display:flex; align-items:center; gap:32px;}
+.nav-brand{display:flex; align-items:center; gap:14px; color:var(--text); border-radius:6px; flex-shrink:0;}
+.nav-brand:hover{text-decoration:none;}
+.nav-logo svg{display:block; height:40px; width:auto;}
+.nav-divider{width:1px; height:22px; background:var(--line-strong);}
+.nav-product{font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--purple); white-space:nowrap;}
+.nav-links{display:flex; align-items:center; gap:2px; flex:1; min-width:0;}
+.nav-link, .nav-group{flex-shrink:0;}
+.nav-link{position:relative; display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 12px; border:0; background:transparent; border-radius:8px;
+  font-size:14px; font-weight:600; color:var(--muted); cursor:pointer; white-space:nowrap; text-decoration:none; transition:color .15s ease, background .15s ease;}
+.nav-link:hover{color:var(--text); background:var(--fill); text-decoration:none;}
+.nav-link.active{color:var(--text);}
+.nav-link.active::after{content:''; position:absolute; left:12px; right:12px; bottom:-14px; height:2px; background:var(--purple); border-radius:2px 2px 0 0;}
+.nav-link svg{width:14px; height:14px; flex-shrink:0; transition:transform .15s ease;}
+.nav-group{position:relative;}
+.nav-group.is-open > .nav-link{color:var(--text); background:var(--fill);}
+.nav-group.is-open > .nav-link svg{transform:rotate(180deg);}
+.flyout{display:none; position:absolute; top:calc(100% + 12px); left:0; min-width:270px; padding:8px; background:#fff; border-radius:12px;
+  box-shadow:var(--shadow-lg), 0 0 0 1px rgb(17 24 39 / .05); z-index:310;}
+.nav-group.is-open > .flyout{display:block; animation:flyout-in .18s ease-out;}
+@keyframes flyout-in{from{opacity:0; transform:translateY(-4px);} to{opacity:1; transform:none;}}
+.flyout-label{padding:8px 10px 4px; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--faint);}
+.flyout-item{display:flex; align-items:center; gap:12px; width:100%; padding:9px 10px; border:0; background:transparent; border-radius:8px; cursor:pointer; text-align:left;
+  font-size:14px; font-weight:500; color:var(--text-2); transition:background .12s;}
+.flyout-item:hover{background:var(--fill); color:var(--text);}
+.flyout-item.active{background:var(--purple-tint); color:var(--purple); font-weight:700;}
+.flyout-count{margin-left:auto; font-size:12px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums;}
+.flyout-item.active .flyout-count{color:var(--purple);}
+.st-dot{width:8px; height:8px; border-radius:50%; flex-shrink:0;}
+.nav-right{display:flex; align-items:center; gap:8px; flex-shrink:0;}
+.sync-status{display:inline-flex; align-items:center; gap:7px; height:32px; padding:0 12px; border-radius:99px; background:var(--fill); border:1px solid var(--line);
+  font-size:12px; font-weight:600; color:var(--muted); cursor:help; white-space:nowrap;}
+.sync-dot{width:8px; height:8px; border-radius:50%; background:var(--line-strong); flex-shrink:0;}
+.sync-status.is-fresh .sync-dot{background:#16a34a;}
+.sync-status.is-stale{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber);}
+.sync-status.is-stale .sync-dot{background:#D98A1C;}
+.icon-btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; height:36px; min-width:36px; padding:0 10px; background:#fff; border:1px solid var(--line-strong); border-radius:8px;
+  color:var(--text-2); font-size:13px; font-weight:600; cursor:pointer; transition:background .12s, border-color .12s, color .12s;}
+.icon-btn svg{width:16px; height:16px; flex-shrink:0;}
+.icon-btn:hover{background:var(--fill); color:var(--text);}
+.st-menu-btn{display:none;}
+
+/* ---------- page header ---------- */
+.page-head{margin-bottom:20px;}
+.eyebrow{font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--purple);}
+.page-head h1{font-family:var(--head); font-size:28px; line-height:34px; font-weight:700; color:var(--text); letter-spacing:-.005em; margin-top:6px;}
+.page-head .hub-intro{margin:8px 0 0;}
+
+/* ---------- page ---------- */
+.shell{max-width:1160px; margin:0 auto; padding:28px 32px 72px;}
+.hub-intro{font-size:13.5px; color:var(--muted); margin:0 0 16px; max-width:640px;}
+
+/* search + filters */
+.search-wrap{margin-top:0;}
+.search-box{display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--line-strong); border-radius:10px; padding:0 16px; height:52px; box-shadow:var(--shadow-card); transition:border-color .12s, box-shadow .12s;}
+.search-box:focus-within{border-color:var(--purple); box-shadow:0 0 0 4px var(--purple-tint);}
+.search-box input{border:none; background:transparent; flex:1; font-size:15px; color:var(--text); height:100%;}
+.search-box input::placeholder{color:var(--faint);}
+.search-box input:focus{outline:none;}
+.search-box svg{flex-shrink:0; color:var(--muted);}
+
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+.chip{border:1px solid var(--line-strong); background:#fff; color:var(--text-2); height:32px; padding:0 14px; border-radius:99px; font-size:13px; font-weight:500; cursor:pointer;}
+.chip:hover{background:var(--fill);}
+.chip.active{background:var(--ink); border-color:var(--ink); color:#fff;}
+
+.adv-filters{display:block; margin-top:12px;}
+.filter-bar{display:flex; flex-wrap:wrap; align-items:center; gap:8px;}
+.filter-toggle{display:inline-flex; align-items:center; gap:7px; cursor:pointer; background:#fff; border:1px solid var(--line-strong); color:var(--text);
+  height:34px; padding:0 14px; border-radius:8px; font-size:13px; font-weight:600;}
+.filter-toggle:hover, .filter-toggle.is-open{border-color:var(--purple); color:var(--purple);}
+.filter-count{background:var(--purple); color:#fff; border-radius:99px; font-size:11px; padding:0 7px; line-height:18px;}
+.filter-hint{font-size:12px; color:var(--muted);}
+.active-filter{display:inline-flex; align-items:center; gap:5px; cursor:pointer; background:var(--purple-tint); color:var(--purple); border:1px solid var(--purple-line);
+  height:32px; padding:0 10px 0 12px; border-radius:99px; font-size:12.5px; font-weight:600;}
+.active-filter:hover{background:var(--purple-tint-2);}
+.active-filter-label{font-weight:400; color:var(--text-2);}
+.active-filter-x{font-size:15px; line-height:1; margin-left:2px;}
+.adv-filters select{border:1px solid var(--line-strong); background:#fff; color:var(--text-2); padding:6px 10px; border-radius:8px; font-size:13px; cursor:pointer; max-width:200px;}
+.adv-filters select.active{border-color:var(--purple); color:var(--purple); font-weight:600;}
+.adv-filters .adv-filters-clear{border:none; background:none; color:var(--purple); font-size:12.5px; font-weight:600; cursor:pointer; padding:6px 4px;}
+.adv-filters .adv-filters-clear:hover{text-decoration:underline;}
+.filter-panel{margin-top:12px; padding:18px 20px; background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg); display:grid; gap:16px; box-shadow:var(--shadow-card);}
+.filter-group-title{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); margin-bottom:8px;}
+.filter-fields{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px; align-items:end;}
+.filter-field{display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--text-2); font-weight:600;}
+.filter-field select{width:100%; border:1px solid var(--line-strong); background:#fff; color:var(--text); height:36px; padding:0 10px; border-radius:8px; font-size:13px; cursor:pointer;}
+.filter-field select:focus{outline:none; border-color:var(--purple); box-shadow:0 0 0 3px var(--purple-tint);}
+.filter-field select.active{border-color:var(--purple); color:var(--purple); font-weight:600;}
+
+/* badges */
+.badge{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; height:24px; padding:0 10px; border-radius:99px; line-height:16px; white-space:nowrap; border:1px solid transparent;}
+.badge--live{background:var(--teal-bg); color:var(--teal); border-color:var(--teal-line);}
+.badge--onboarding{background:var(--blue-bg); color:var(--blue); border-color:var(--blue-line);}
+.badge--recent{background:var(--amber-bg); color:var(--amber); border-color:var(--amber-line);}
+.badge--recon{background:var(--red-bg); color:var(--red); border-color:var(--red-line);}
+.badge--restart{background:var(--purple-tint); color:var(--purple); border-color:var(--purple-line);}
+.badge--optout{background:var(--fill); color:var(--muted); border-color:var(--line-strong);}
+.badge--flag{background:var(--orange-bg); color:var(--orange); border-color:var(--orange-line);}
+.badge--slow{background:var(--stone-bg); color:var(--stone); border-color:var(--stone-line);}
+.badge--segment{background:#fff; color:var(--text-2); border-color:var(--line-strong);}
+.badge--none{background:#fff; color:var(--faint); border:1px dashed var(--line-strong); font-weight:400;}
+.badge--spectre{background:var(--sky-bg); color:var(--sky); border-color:var(--sky-line);}
+
+/* results */
+.results-count{margin-top:20px; font-size:12.5px; color:var(--muted);}
+.results{display:flex; flex-direction:column; gap:12px; margin-top:10px;}
+.result-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg); padding:18px 20px; box-shadow:var(--shadow-card); cursor:pointer; transition:box-shadow .15s ease, border-color .15s ease;}
+.result-card:hover{box-shadow:var(--shadow-card-hover); border-color:var(--line-strong);}
+.result-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;}
+.result-title{min-width:0;}
+.result-name{font-family:var(--head); font-size:16.5px; font-weight:700; color:var(--text); letter-spacing:-.01em;}
+.result-sub{color:var(--muted); font-size:12.5px; margin-top:2px;}
+.result-actions{display:flex; align-items:center; gap:12px;}
+.badge-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+.result-meta{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:14px; padding-top:14px; border-top:1px solid var(--line);}
+.meta-item .meta-label{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted);}
+.meta-item .meta-value{font-size:13.5px; color:var(--text); margin-top:2px; font-weight:600;}
+.view-link{font-size:13px; font-weight:600; color:var(--purple); white-space:nowrap;}
+.result-card:hover .view-link{text-decoration:underline;}
+.empty-state{text-align:center; padding:48px 20px; color:var(--muted); background:#fff; border:1px dashed var(--line-strong); border-radius:var(--radius-lg);}
+.muted{color:var(--faint); font-weight:400;}
+.account-line{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:8px; font-size:12.5px; color:var(--text-2);}
+.account-line b{color:var(--muted); font-weight:600;}
+
+.lanes{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+.lane-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+.lane-label{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted);}
+
+.person{display:flex; align-items:center; gap:10px; min-width:0;}
+.avatar{width:34px; height:34px; border-radius:50%; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; background:var(--purple-tint); color:var(--purple); font-size:12.5px; font-weight:700; letter-spacing:.02em;}
+.avatar--empty{background:#fff; color:var(--faint); border:1px dashed var(--line-strong);}
+.person-name{font-size:14px; font-weight:600; color:var(--text); line-height:18px;}
+.person-role{font-size:12px; color:var(--muted); line-height:16px; margin-top:1px;}
+
+.show-more-wrap{display:flex; justify-content:center; margin-top:18px;}
+.show-more{background:#fff; border:1px solid var(--line-strong); color:var(--text); height:38px; padding:0 20px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; box-shadow:var(--shadow-card);}
+.show-more:hover{background:var(--fill);}
+
+/* clickable values on cards */
+.fv{all:unset; cursor:pointer; border-radius:6px; display:inline; transition:background .12s ease, box-shadow .12s ease;}
+.fv:hover{background:var(--purple-tint); box-shadow:0 0 0 3px var(--purple-tint);}
+.fv:focus-visible{outline:2px solid var(--purple); outline-offset:2px;}
+.fv .badge{cursor:pointer;}
+.fv:hover .badge{box-shadow:0 0 0 2px var(--purple-line);}
+.fv--block{display:block;}
+.fv--block:hover{box-shadow:0 0 0 6px var(--purple-tint);}
+
+/* ---------- detail view ---------- */
+#detail-view{display:none;}
+.back-link{display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line-strong); color:var(--text); font-size:13px; font-weight:600;
+  height:36px; padding:0 14px; border-radius:8px; cursor:pointer; box-shadow:var(--shadow-card); margin:0 0 18px; position:sticky; top:88px; z-index:20;}
+.back-link:hover{background:var(--fill);}
+.back-link svg{flex-shrink:0;}
+
+.detail-head{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:6px; flex-wrap:wrap;}
+.detail-head h2{font-size:26px; line-height:30px; letter-spacing:-.02em;}
+.detail-head .result-sub{margin-top:6px;}
+.section-title{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin:28px 0 12px; font-family:var(--font);}
+
+.status-banner{border-radius:var(--radius-lg); padding:22px 24px; margin-bottom:20px; display:flex; flex-direction:column; gap:10px; border:1px solid var(--line); background:#fff;}
+.status-banner.tone-live{background:var(--teal-bg); border-color:var(--teal-line);}
+.status-banner.tone-onboarding{background:var(--blue-bg); border-color:var(--blue-line);}
+.status-banner.tone-recent{background:var(--amber-bg); border-color:var(--amber-line);}
+.status-banner.tone-recon{background:var(--red-bg); border-color:var(--red-line);}
+.status-banner.tone-restart{background:var(--purple-tint); border-color:var(--purple-line);}
+.status-banner.tone-optout{background:var(--fill); border-color:var(--line-strong);}
+.status-banner.tone-slow{background:var(--stone-bg); border-color:var(--stone-line);}
+.status-tag-pill{font-size:11px; color:var(--muted); margin-top:2px;}
+.status-banner .status-title{font-family:var(--head); font-size:19px; font-weight:700; color:var(--text);}
+.status-banner .status-detail{font-size:13px; color:var(--text-2);}
+.status-banner .whattodo{background:rgba(255,255,255,.7); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--text); margin-top:4px;}
+.status-banner .whattodo strong{display:block; font-size:11px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px; color:var(--muted);}
+
+.banner-cta{align-self:flex-start; margin-top:2px; background:var(--purple); color:#fff; border:none; height:36px; display:inline-flex; align-items:center; padding:0 16px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;}
+.banner-cta:hover{background:var(--purple-hover); text-decoration:none;}
+.banner-progress{height:6px; border-radius:99px; background:rgba(12,13,23,.08); overflow:hidden; margin-top:2px;}
+.banner-progress-fill{height:100%; background:var(--ink); opacity:.75;}
+
+.flag-strip{display:flex; align-items:center; gap:8px; background:var(--orange-bg); border:1px solid var(--orange-line); color:var(--orange); padding:10px 14px; border-radius:10px; font-size:13px; font-weight:600; margin:14px 0 20px;}
+
+.lanes--detail{gap:16px;}
+.lane-card{border-radius:var(--radius-lg); padding:20px 22px; display:flex; flex-direction:column; gap:14px; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow-card);}
+.lane-card.tone-live{background:var(--teal-bg); border-color:var(--teal-line);}
+.lane-card.tone-onboarding{background:var(--blue-bg); border-color:var(--blue-line);}
+.lane-card.tone-recent{background:var(--amber-bg); border-color:var(--amber-line);}
+.lane-card.tone-recon{background:var(--red-bg); border-color:var(--red-line);}
+.lane-card.tone-restart{background:var(--purple-tint); border-color:var(--purple-line);}
+.lane-card.tone-slow{background:var(--stone-bg); border-color:var(--stone-line);}
+.lane-card.tone-optout{background:var(--fill); border-color:var(--line-strong);}
+.lane-card.tone-none{background:#fff; border-style:dashed; box-shadow:none;}
+.lane-status{font-family:var(--head); font-size:20px; font-weight:700; color:var(--text); margin-top:4px; line-height:24px; letter-spacing:-.015em;}
+.lane-detail{font-size:13px; color:var(--text-2); margin-top:4px;}
+.lane-card .banner-progress{margin-top:10px;}
+.lane-contact{background:#fff; border-radius:10px; padding:12px 14px; border:1px solid rgba(12,13,23,.06);}
+.lane-contact-label{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); margin-bottom:8px;}
+.lane-contact .avatar{width:40px; height:40px; font-size:14px;}
+.lane-contact .person-name{font-size:15.5px;}
+.lane-card .whattodo{background:rgba(255,255,255,.7); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--text);}
+.lane-card .whattodo strong{display:block; font-size:11px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px; color:var(--muted);}
+.lane-card .banner-cta{margin-top:0; text-decoration:none;}
+
+.team-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px;}
+.team-card{display:flex; align-items:flex-start; gap:10px; padding:14px 16px; background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow-card);}
+.team-card.is-current{border-color:var(--purple-line); box-shadow:0 0 0 1px var(--purple-line) inset;}
+.team-card .avatar{margin-top:1px;}
+.team-text{min-width:0;}
+.current-tag{display:inline-block; margin:7px 0 0 0; font-size:10.5px; font-weight:700; padding:1px 8px; border-radius:99px; background:var(--purple); color:#fff;}
+.empty-inline{font-size:13px; color:var(--muted); padding:14px 16px; background:#fff; border:1px dashed var(--line-strong); border-radius:10px;}
+
+.panel-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;}
+.panel{background:#fff; border-radius:var(--radius-lg); padding:20px 22px; border:1px solid var(--line); box-shadow:var(--shadow-card);}
+.panel h3{font-family:var(--font); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:12px;}
+.panel-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;}
+.panel-head h3{margin-bottom:0;}
+.panel--account{grid-column:1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:32px;}
+.panel--account h3{grid-column:1 / -1;}
+.panel--account .field-row:nth-last-child(2){border-bottom:none;}
+.panel--spectre{border-top:3px solid #4AA8D8;}
+.field-row{display:flex; justify-content:space-between; gap:12px; padding:8px 0; font-size:13.5px; border-bottom:1px solid var(--fill-2);}
+.field-row:last-child{border-bottom:none;}
+.field-row .field-label{color:var(--muted);}
+.field-row .field-value{color:var(--text); font-weight:600; text-align:right;}
+.key-facts{background:var(--page); border:1px solid var(--line); border-radius:10px; margin:0 -13px 10px; padding:4px 12px;}
+.key-facts .field-row{padding:9px 0; align-items:center;}
+.key-facts .field-label{color:var(--text-2); font-weight:600;}
+.live-pill{display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600; height:24px; padding:0 11px; border-radius:99px; line-height:16px; white-space:nowrap; border:1px solid transparent;}
+.live-pill.is-live{background:var(--teal-bg); color:var(--teal); border-color:var(--teal-line);}
+.live-pill.is-not-live{background:#fff; color:var(--muted); border-color:var(--line-strong);}
+.live-pill--sm{height:22px; padding:0 10px;}
+.ext-link{color:var(--purple); text-decoration:none; font-weight:600;}
+.ext-link:hover{text-decoration:underline;}
+
+.conversation-section{background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg); padding:18px 22px; margin-top:20px;}
+.conversation-title{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:10px;}
+.conversation-message{padding:10px 0; border-bottom:1px solid var(--fill-2);}
+.conversation-message:last-child{border-bottom:none; padding-bottom:0;}
+.conversation-message-date{font-size:11px; color:var(--muted); margin-bottom:3px;}
+.conversation-message-body{font-size:13.5px; color:var(--text);}
+.notes-section{margin-top:0;}
+details.note{background:#fff; border:1px solid var(--line); border-radius:10px; padding:0; margin-bottom:8px; overflow:hidden;}
+details.note summary{padding:13px 16px; cursor:pointer; font-weight:600; font-size:13.5px; color:var(--text); list-style:none; display:flex; justify-content:space-between; align-items:center;}
+details.note summary:hover{background:var(--page);}
+details.note summary::-webkit-details-marker{display:none;}
+details.note summary::after{content:"+"; color:var(--muted); font-weight:400; font-size:17px;}
+details.note[open] summary::after{content:"\2212";}
+details.note .note-body{padding:0 16px 14px; font-size:13.5px; color:var(--text-2);}
+.project-links{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
+.project-link-btn{background:#fff; border:1px solid var(--line-strong); color:var(--purple); height:36px; padding:0 16px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;}
+.project-link-btn:hover{border-color:var(--purple); background:var(--purple-tint);}
+
+/* ---------- Google sign-in gate ---------- */
+#gate-overlay{position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:20px; background:var(--page);}
+.gate-wrap{width:100%; max-width:400px;}
+.st-login-brand{text-align:center; margin-bottom:28px; color:var(--text);}
+.st-login-brand svg{height:64px; width:auto; display:block; margin:0 auto;}
+.st-login-brand div{margin-top:14px; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--purple);}
+.gate-card{width:100%; background:#fff; border:1px solid var(--line); border-radius:var(--radius-xl); padding:32px; box-shadow:var(--shadow-card);}
+.gate-card h2{font-size:18px; line-height:24px; margin-bottom:6px;}
+.gate-card p{color:var(--muted); font-size:14px; margin:0 0 20px;}
+.gate-card label{display:block; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--text-2); margin-bottom:6px;}
+.gate-card input{width:100%; height:44px; padding:0 14px; border-radius:8px; border:1px solid var(--line-strong); font-size:14px; margin-bottom:12px; color:var(--text);}
+.gate-card input:focus{outline:none; border-color:var(--purple); box-shadow:0 0 0 3px var(--purple-tint);}
+.gate-card button{width:100%; height:44px; border-radius:8px; border:none; background:var(--ink); color:#fff; font-weight:700; font-size:14px; cursor:pointer;}
+.gate-card button:hover{background:#262626;}
+.gate-error{color:var(--red); font-size:12.5px; margin-top:10px; min-height:16px;}
+.gate-card button.gate-google{display:flex; align-items:center; justify-content:center; gap:10px; background:#fff; color:var(--ink); border:1px solid var(--line-strong);}
+.gate-card button.gate-google:hover{background:var(--purple-tint); border-color:var(--purple);}
+.gate-card button.gate-link{background:none; color:var(--purple); height:auto; margin-top:14px; font-weight:600; font-size:13px;}
+.gate-card button.gate-link:hover{background:none; text-decoration:underline;}
+
+/* ---------- smart "contains" filter boxes ---------- */
+.filter-field--text{display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--text-2); font-weight:600;}
+.combo{position:relative;}
+.combo input{width:100%; box-sizing:border-box; border:1px solid var(--line-strong); background:#fff; color:var(--text); height:36px; padding:0 30px 0 10px; border-radius:8px; font-family:var(--font); font-size:13px; font-weight:400;}
+.combo input::placeholder{color:var(--faint);}
+.combo input:focus{outline:none; border-color:var(--purple); box-shadow:0 0 0 3px var(--purple-tint);}
+.combo input.active{border-color:var(--purple); color:var(--purple); font-weight:600;}
+.combo-clear{position:absolute; right:5px; top:6px; width:24px; height:24px; border:none; background:none; color:var(--muted); font-size:18px; line-height:1; cursor:pointer; border-radius:6px;}
+.combo-clear:hover{background:var(--fill); color:var(--text);}
+.combo-list{position:absolute; z-index:40; left:0; top:calc(100% + 4px); width:max(100%, 270px); max-height:290px; overflow:auto; background:#fff; border:1px solid var(--line-strong); border-radius:10px; box-shadow:var(--shadow-lg); padding:4px;}
+.combo-head{padding:6px 10px 8px; font-size:12px; font-weight:600; color:var(--purple); border-bottom:1px solid var(--line); margin-bottom:4px;}
+.combo-empty{padding:10px; font-size:12.5px; color:var(--muted); font-weight:400;}
+.combo-option{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 10px; border-radius:7px; font-size:13px; font-weight:500; color:var(--text); cursor:pointer;}
+.combo-option:hover, .combo-option.is-active{background:var(--purple-tint);}
+.combo-option.is-special{color:var(--muted); font-style:italic;}
+.combo-count{font-size:11.5px; color:var(--muted); font-weight:600; background:var(--fill); border-radius:99px; padding:1px 8px; flex-shrink:0;}
+
+/* ---------- client tile: status, team, Spectre ---------- */
+.tile-status{display:flex; flex-wrap:wrap; gap:10px 32px; margin-top:14px;}
+.tile-status-item{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.tile-status-detail{font-size:12px; color:var(--muted);}
+.team-strip{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:12px;}
+.team-strip--5{grid-template-columns:repeat(5,minmax(0,1fr));}
+.team-cell{background:var(--page); border:1px solid var(--line); border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:8px; height:100%; box-sizing:border-box;}
+.team-cell.is-empty{background:#fff; border-style:dashed;}
+.team-cell.is-goto{border-color:var(--purple-line); background:var(--purple-tint);}
+.team-cell-label{min-height:18px; display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted);}
+.team-cell .avatar{width:30px; height:30px; font-size:11.5px;}
+.team-cell .person-name{font-size:13.5px; overflow-wrap:anywhere;}
+.goto-tag{white-space:nowrap; flex-shrink:0; line-height:16px; font-size:10px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:1px 7px; border-radius:99px; background:var(--purple); color:#fff;}
+.team-cell--inline{flex-direction:row; align-items:center; gap:10px; background:rgba(255,255,255,.7); border-color:var(--sky-line); padding:6px 12px; height:auto;}
+.team-cell--inline.is-empty{background:rgba(255,255,255,.5);}
+.team-cell--inline .team-cell-label{white-space:nowrap;}
+.spectre-strip{margin-top:10px; background:var(--sky-bg); border:1px solid var(--sky-line); border-radius:10px; padding:8px 12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 24px;}
+.spectre-strip-main{display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px;}
+.spectre-products{font-size:12.5px; color:var(--sky); font-weight:600;}
+.result-card .account-line{margin-top:14px; padding-top:12px; border-top:1px solid var(--line);}
+@media (max-width:1100px){ .team-strip--5{grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media (max-width:900px){ .team-strip, .team-strip--5{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:520px){ .team-cell{padding:8px 10px;} .team-cell .person{gap:8px;} .team-cell--inline{flex-wrap:wrap;} }
+/* ---------- myStreet theme refinements ---------- */
+.shell{max-width:1280px; padding:32px 32px 80px;}
+.hub-intro{font-size:14px; color:var(--muted); max-width:640px;}
+.search-box{height:52px; border-radius:12px; border-color:var(--line); box-shadow:var(--shadow-card);}
+.search-box:focus-within{border-color:var(--purple); box-shadow:0 0 0 3px var(--purple-tint);}
+.chips{flex-wrap:wrap; margin-top:14px;}
+.chip{flex-shrink:0; height:34px; padding:0 14px; border-radius:8px; border-color:var(--line); font-weight:600; color:var(--text-2); transition:background .12s, color .12s, border-color .12s;}
+.chip:hover{background:var(--fill); color:var(--text);}
+.chip.active{background:var(--ink); border-color:var(--ink); color:#fff;}
+.filter-toggle, .filter-field select, .combo input{border-color:var(--line-strong);}
+.filter-panel{border-radius:12px;}
+.results-count{font-size:13px; font-weight:600; color:var(--muted); margin-top:24px;}
+.result-card{border-radius:12px; padding:22px 24px; border-color:var(--line);}
+.result-card:hover{border-color:var(--line-strong); box-shadow:var(--shadow-card-hover);}
+.result-name{font-size:16px; line-height:22px; font-weight:700; letter-spacing:0;}
+.result-sub{font-size:13px;}
+.view-link{font-weight:700;}
+.badge{height:26px; font-weight:700; font-size:12px;}
+.badge svg, .flag-strip svg{width:13px; height:13px; flex-shrink:0;}
+.team-cell{background:var(--page); border-color:transparent; border-radius:10px;}
+.team-cell.is-empty{background:#fff; border-color:var(--line-strong);}
+.team-cell.is-goto{background:var(--purple-tint); border-color:var(--purple-line);}
+.goto-tag{background:var(--purple);}
+.spectre-strip{background:var(--page); border-color:transparent;}
+.team-cell--inline{background:#fff; border-color:var(--line);}
+.spectre-products{color:var(--text-2);}
+.lane-status, .detail-head h2{font-family:var(--head); letter-spacing:0;}
+.detail-head h2{font-size:24px; line-height:30px;}
+.section-title{letter-spacing:.06em;}
+.panel h3, .conversation-title, .lane-label, .team-cell-label, .lane-contact-label, .filter-group-title{letter-spacing:.06em;}
+.back-link{top:calc(var(--nav-h) + 16px);}
+.banner-cta, .project-link-btn{border-radius:8px;}
+.banner-cta{background:var(--ink);}
+.banner-cta:hover{background:#262626;}
+.show-more{border-radius:8px; font-weight:700;}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){ .sync-time{display:none;} .sync-status{padding:0 10px;} }
+@media (max-width:960px){
+  .nav-inner{padding:0 16px; gap:12px;}
+  .nav-product, .nav-divider{display:none;}
+  .nav-logo svg{height:34px;}
+  .st-menu-btn{display:inline-flex;}
+  .nav-right{margin-left:auto;}
+  .nav-links{display:none; position:absolute; top:var(--nav-h); left:0; right:0; flex-direction:column; align-items:stretch; gap:2px; padding:8px 16px 16px;
+    background:#fff; border-bottom:1px solid var(--line); box-shadow:var(--shadow-lg); max-height:calc(100vh - var(--nav-h)); overflow-y:auto;}
+  body.st-nav-open .nav-links{display:flex;}
+  .nav-link{width:100%; height:42px;}
+  .nav-link.active::after{display:none;}
+  .nav-link.active{background:var(--purple-tint); color:var(--purple);}
+  .nav-group > .nav-link{display:none;}
+  .nav-group .flyout{display:block; position:static; min-width:0; padding:0 0 4px; box-shadow:none; animation:none;}
+  .nav-group .flyout::before{content:attr(data-label); display:block; padding:12px 10px 4px; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--faint);}
+  .flyout-label{display:none;}
+  .shell{padding:20px 16px 56px;}
+  .page-head h1{font-size:23px; line-height:29px;}
+  .lanes, .lanes--detail{grid-template-columns:1fr;}
+}
+@media (max-width:640px){
+  .chips{flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; scrollbar-width:thin;}
+  .btn-refresh span{display:none;}
+  .sync-status{padding:0 10px;}
+  .panel-grid, .panel--account{grid-template-columns:1fr;}
+  .panel--account .field-row:nth-last-child(2){border-bottom:1px solid var(--fill-2);}
+  .result-meta{grid-template-columns:1fr 1fr;}
+  .result-card{padding:18px 16px;}
+}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition:none !important; animation:none !important;} }
+</style>
+</head>
+<body>
+
+<div id="gate-overlay">
+  <div class="gate-wrap">
+    <div class="st-login-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 82" fill="currentColor" role="img" aria-label="Street Group"><path d="M47.17 70.11C50.64 68.73 52.62 65.73 52.62 61.83C52.62 56.38 48.92 52.86 43.18 52.86H32.88C32.54 52.86 32.22 52.99 31.97 53.24C31.73 53.48 31.59 53.81 31.59 54.15V80.44C31.59 80.78 31.72 81.1 31.97 81.35C32.21 81.59 32.53 81.73 32.88 81.73H35.27C35.61 81.73 35.94 81.59 36.18 81.35C36.42 81.11 36.56 80.79 36.56 80.44V70.92H41.99L48.84 81.24L48.96 81.39L49.2 81.53C49.41 81.65 49.64 81.72 49.88 81.72H52.99C53.58 81.72 54.07 81.24 54.07 80.65C54.07 80.44 54.01 80.23 53.89 80.05L47.18 70.13L47.17 70.11ZM36.56 57.54H42.99C45.95 57.54 47.51 59.04 47.51 61.87C47.51 64.7 45.95 66.24 42.99 66.24H36.56V57.55V57.54Z"/><path d="M23.27 66.17H13.47C12.93 66.17 12.49 66.61 12.49 67.15V69.47C12.49 69.81 12.63 70.15 12.87 70.39C13.12 70.64 13.44 70.77 13.79 70.77H19.81C19.66 72.68 18.93 73.82 17.89 74.93C16.61 76.3 14.74 77.02 12.5 77.02C9.9 77.02 7.94 76.03 6.68 74.09C5.59 72.41 5.01 70.01 5.01 67.15C5.01 64.15 5.74 57.16 12.5 57.16C16.2 57.16 18.66 58.99 19.08 62.05C19.11 62.23 19.2 62.4 19.34 62.53L19.49 62.66C19.73 62.87 20.04 62.99 20.37 62.99H22.77C23.14 62.99 23.49 62.83 23.73 62.56L23.88 62.39C24.03 62.22 24.1 62 24.07 61.77C23.36 55.92 19.03 52.43 12.5 52.43C4.79 52.43 0 58.07 0 67.14C0 76.21 4.58 81.6 12.28 81.7H12.5C16.22 81.7 19.3 80.46 21.42 78.1C23.6 75.68 24.57 72.94 24.57 69.22V67.47C24.57 67.12 24.43 66.79 24.19 66.55C23.95 66.31 23.61 66.17 23.27 66.17Z"/><path d="M138.23 55.46C136.47 53.76 133.99 52.86 131.08 52.86H121.52C121.17 52.86 120.84 53 120.6 53.24C120.36 53.49 120.22 53.81 120.22 54.16V80.41C120.22 80.76 120.35 81.08 120.6 81.33C120.85 81.58 121.17 81.71 121.52 81.71H124.53L124.64 81.49L124.81 81.32C125.05 81.07 125.19 80.75 125.19 80.4V71.63H131.1C134 71.63 136.46 70.72 138.23 69.01C139.96 67.33 140.91 64.9 140.91 62.17C140.91 59.44 139.99 57.14 138.25 55.46H138.23ZM135.8 62.17C135.8 65.09 134.35 66.23 130.64 66.23H125.16V57.47H130.64C133.87 57.47 135.8 59.23 135.8 62.17Z"/><path d="M112.27 53.24C112.03 53 111.69 52.86 111.34 52.86H108.96C108.61 52.86 108.28 53 108.03 53.24C107.78 53.49 107.65 53.82 107.65 54.17V70.97C107.65 75.01 105.64 77.06 101.67 77.06C97.7 77.06 95.73 75.01 95.73 70.97V54.15C95.73 53.82 95.6 53.51 95.38 53.27C95.14 53.01 94.79 52.86 94.43 52.86H92.06C91.71 52.86 91.37 53 91.12 53.26C90.88 53.51 90.75 53.83 90.75 54.17V71.06C90.75 74.33 91.75 77.03 93.65 78.89C95.54 80.74 98.32 81.72 101.66 81.72C108.64 81.72 112.64 77.83 112.64 71.06V54.18C112.64 53.83 112.5 53.5 112.25 53.25L112.27 53.24Z"/><path d="M71.67 52.44C67.41 52.44 64.1 53.89 61.83 56.76C59.83 59.29 58.77 62.86 58.77 67.08C58.77 71.3 59.83 74.85 61.83 77.39C64.1 80.26 67.41 81.72 71.67 81.72C79.75 81.72 84.57 76.25 84.57 67.08C84.57 62.86 83.51 59.29 81.49 56.76C79.22 53.9 75.91 52.45 71.67 52.45V52.44ZM79.49 67.08C79.49 70.06 78.73 76.99 71.67 76.99C68.95 76.99 66.9 75.99 65.58 74.03C64.45 72.34 63.85 69.94 63.85 67.08C63.85 64.22 64.44 61.81 65.57 60.13C66.88 58.17 68.94 57.17 71.67 57.17C78.73 57.17 79.49 64.1 79.49 67.08Z"/><path d="M5.97 28.84C6.19 28.84 6.37 29.01 6.4 29.22C6.97 33.4 10.32 36.03 15.65 36.03C21.64 36.03 24.56 34.02 24.56 29.89C24.56 26.84 22.63 25.13 18.09 24.18L12.34 22.94C4.79 21.32 1.27 17.7 1.27 11.56C1.27 4.32 6.67 0 15.71 0C24.07 0 29.78 4.35 30.47 11.99C30.49 12.24 30.29 12.46 30.03 12.46L24.54 12.44C24.32 12.44 24.13 12.26 24.11 12.04C23.71 8.38 20.53 5.97 15.6 5.97C10.67 5.97 7.88 7.85 7.88 11.55C7.88 13.19 8.51 15.51 14.01 16.7L19.36 17.83C27.08 19.44 31.17 23.6 31.17 29.89C31.17 37.34 25.22 41.96 15.66 41.96C6.1 41.96 0.22 37.45 0 29.33C0 29.09 0.19 28.89 0.44 28.88L5.98 28.83L5.97 28.84Z"/><path d="M45.93 24.77V6.93001C45.93 6.69001 45.73 6.49001 45.49 6.49001H38.31C38.07 6.49001 37.87 6.29001 37.87 6.05001V0.95001C37.87 0.71001 38.07 0.51001 38.31 0.51001H59.95C60.19 0.51001 60.39 0.71001 60.39 0.95001V6.06001C60.39 6.30001 60.19 6.50001 59.95 6.50001H52.81C52.57 6.50001 52.37 6.70001 52.37 6.94001V24.78C52.37 25.02 52.17 25.22 51.93 25.22H46.37C46.13 25.22 45.93 25.02 45.93 24.78H45.92L45.93 24.77Z"/><path d="M57.7 35.45H41.17C40.92 35.45 40.72 35.65 40.72 35.9V40.99C40.72 41.24 40.92 41.44 41.17 41.44H57.7C57.95 41.44 58.15 41.24 58.15 40.99V35.9C58.15 35.65 57.95 35.45 57.7 35.45Z"/><path d="M96.19 41.45C96.04 41.45 95.9 41.38 95.82 41.25L85.58 25.84L85.55 25.82H77.56C77.31 25.82 77.11 26.02 77.11 26.27V40.99C77.11 41.24 76.91 41.44 76.66 41.44H71.18C70.93 41.44 70.73 41.24 70.73 40.99V0.96001C70.73 0.71001 70.93 0.51001 71.18 0.51001H87.09C95.14 0.51001 100.34 5.45001 100.34 13.09C100.34 18.47 97.53 22.74 92.77 24.68C92.5 24.79 92.4 25.11 92.56 25.35L102.81 40.77C103.01 41.07 102.79 41.47 102.44 41.47H96.19V41.45ZM86.8 19.85C91.34 19.85 93.73 17.53 93.73 13.15C93.73 8.77001 91.27 6.50001 86.8 6.50001H77.55C77.3 6.50001 77.1 6.70001 77.1 6.95001V19.41C77.1 19.66 77.3 19.86 77.55 19.86H86.8V19.85Z"/><path d="M113.43 41.45H113.02C112.77 41.45 112.57 41.25 112.57 41V0.96001C112.57 0.71001 112.77 0.51001 113.02 0.51001H138.98C139.23 0.51001 139.43 0.71001 139.43 0.96001V6.05001C139.43 6.30001 139.23 6.50001 138.98 6.50001H119.41C119.16 6.50001 118.96 6.70001 118.96 6.95001V16.93C118.96 17.18 119.16 17.38 119.41 17.38H137.24C137.49 17.38 137.69 17.58 137.69 17.83V22.92C137.69 23.16 137.49 23.37 137.24 23.37H119.42C119.17 23.37 118.97 23.57 118.97 23.82V35.1C118.97 35.35 119.17 35.55 119.42 35.55H138.99C139.24 35.55 139.44 35.75 139.44 36V41.03C139.44 41.28 139.24 41.48 138.99 41.48H113.44L113.43 41.45Z"/><path d="M150.88 41.45H150.47C150.22 41.45 150.02 41.25 150.02 41V0.96001C150.02 0.71001 150.22 0.51001 150.47 0.51001H176.43C176.68 0.51001 176.88 0.71001 176.88 0.96001V6.05001C176.88 6.30001 176.68 6.50001 176.43 6.50001H156.86C156.61 6.50001 156.41 6.70001 156.41 6.95001V16.93C156.41 17.18 156.61 17.38 156.86 17.38H174.69C174.94 17.38 175.14 17.58 175.14 17.83V22.92C175.14 23.16 174.94 23.37 174.69 23.37H156.87C156.62 23.37 156.42 23.57 156.42 23.82V35.1C156.42 35.35 156.62 35.55 156.87 35.55H176.44C176.69 35.55 176.89 35.75 176.89 36V41.03C176.89 41.28 176.69 41.48 176.44 41.48H150.9L150.88 41.45Z"/><path d="M197.18 41.45H196.77C196.52 41.45 196.32 41.25 196.32 41V6.94001C196.32 6.69001 196.12 6.49001 195.87 6.49001H184.53C184.28 6.49001 184.08 6.29001 184.08 6.04001V0.96001C184.08 0.71001 184.28 0.51001 184.53 0.51001H214.54C214.79 0.51001 214.99 0.71001 214.99 0.96001V6.05001C214.99 6.30001 214.79 6.50001 214.54 6.50001H203.2C202.95 6.50001 202.75 6.70001 202.75 6.95001V41.02C202.75 41.27 202.55 41.47 202.3 41.47H197.17L197.18 41.45Z"/></svg><div>Accounting Support Hub</div></div>
+    <div class="gate-card">
+      <h2 id="gateTitle">Checking your sign in...</h2>
+      <p id="gateText">One moment.</p>
+      <button type="button" class="gate-google" id="gateSignIn" onclick="hubSignIn()" style="display:none">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+        <span>Sign in with Google</span>
+      </button>
+      <button type="button" class="gate-link" id="gateSwitch" onclick="hubSwitchAccount()" style="display:none">Use a different Google account</button>
+      <div class="gate-error" id="gateError"></div>
+    </div>
+  </div>
+</div>
+
+<div id="app-content">
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#" onclick="activeFilter='all';showLookup();resetPaging();renderChips();renderResults();stCloseMobileNav();return false;" aria-label="Street Group Support Hub, show all clients">
+      <span class="nav-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 82" fill="currentColor" role="img" aria-label="Street Group"><path d="M47.17 70.11C50.64 68.73 52.62 65.73 52.62 61.83C52.62 56.38 48.92 52.86 43.18 52.86H32.88C32.54 52.86 32.22 52.99 31.97 53.24C31.73 53.48 31.59 53.81 31.59 54.15V80.44C31.59 80.78 31.72 81.1 31.97 81.35C32.21 81.59 32.53 81.73 32.88 81.73H35.27C35.61 81.73 35.94 81.59 36.18 81.35C36.42 81.11 36.56 80.79 36.56 80.44V70.92H41.99L48.84 81.24L48.96 81.39L49.2 81.53C49.41 81.65 49.64 81.72 49.88 81.72H52.99C53.58 81.72 54.07 81.24 54.07 80.65C54.07 80.44 54.01 80.23 53.89 80.05L47.18 70.13L47.17 70.11ZM36.56 57.54H42.99C45.95 57.54 47.51 59.04 47.51 61.87C47.51 64.7 45.95 66.24 42.99 66.24H36.56V57.55V57.54Z"/><path d="M23.27 66.17H13.47C12.93 66.17 12.49 66.61 12.49 67.15V69.47C12.49 69.81 12.63 70.15 12.87 70.39C13.12 70.64 13.44 70.77 13.79 70.77H19.81C19.66 72.68 18.93 73.82 17.89 74.93C16.61 76.3 14.74 77.02 12.5 77.02C9.9 77.02 7.94 76.03 6.68 74.09C5.59 72.41 5.01 70.01 5.01 67.15C5.01 64.15 5.74 57.16 12.5 57.16C16.2 57.16 18.66 58.99 19.08 62.05C19.11 62.23 19.2 62.4 19.34 62.53L19.49 62.66C19.73 62.87 20.04 62.99 20.37 62.99H22.77C23.14 62.99 23.49 62.83 23.73 62.56L23.88 62.39C24.03 62.22 24.1 62 24.07 61.77C23.36 55.92 19.03 52.43 12.5 52.43C4.79 52.43 0 58.07 0 67.14C0 76.21 4.58 81.6 12.28 81.7H12.5C16.22 81.7 19.3 80.46 21.42 78.1C23.6 75.68 24.57 72.94 24.57 69.22V67.47C24.57 67.12 24.43 66.79 24.19 66.55C23.95 66.31 23.61 66.17 23.27 66.17Z"/><path d="M138.23 55.46C136.47 53.76 133.99 52.86 131.08 52.86H121.52C121.17 52.86 120.84 53 120.6 53.24C120.36 53.49 120.22 53.81 120.22 54.16V80.41C120.22 80.76 120.35 81.08 120.6 81.33C120.85 81.58 121.17 81.71 121.52 81.71H124.53L124.64 81.49L124.81 81.32C125.05 81.07 125.19 80.75 125.19 80.4V71.63H131.1C134 71.63 136.46 70.72 138.23 69.01C139.96 67.33 140.91 64.9 140.91 62.17C140.91 59.44 139.99 57.14 138.25 55.46H138.23ZM135.8 62.17C135.8 65.09 134.35 66.23 130.64 66.23H125.16V57.47H130.64C133.87 57.47 135.8 59.23 135.8 62.17Z"/><path d="M112.27 53.24C112.03 53 111.69 52.86 111.34 52.86H108.96C108.61 52.86 108.28 53 108.03 53.24C107.78 53.49 107.65 53.82 107.65 54.17V70.97C107.65 75.01 105.64 77.06 101.67 77.06C97.7 77.06 95.73 75.01 95.73 70.97V54.15C95.73 53.82 95.6 53.51 95.38 53.27C95.14 53.01 94.79 52.86 94.43 52.86H92.06C91.71 52.86 91.37 53 91.12 53.26C90.88 53.51 90.75 53.83 90.75 54.17V71.06C90.75 74.33 91.75 77.03 93.65 78.89C95.54 80.74 98.32 81.72 101.66 81.72C108.64 81.72 112.64 77.83 112.64 71.06V54.18C112.64 53.83 112.5 53.5 112.25 53.25L112.27 53.24Z"/><path d="M71.67 52.44C67.41 52.44 64.1 53.89 61.83 56.76C59.83 59.29 58.77 62.86 58.77 67.08C58.77 71.3 59.83 74.85 61.83 77.39C64.1 80.26 67.41 81.72 71.67 81.72C79.75 81.72 84.57 76.25 84.57 67.08C84.57 62.86 83.51 59.29 81.49 56.76C79.22 53.9 75.91 52.45 71.67 52.45V52.44ZM79.49 67.08C79.49 70.06 78.73 76.99 71.67 76.99C68.95 76.99 66.9 75.99 65.58 74.03C64.45 72.34 63.85 69.94 63.85 67.08C63.85 64.22 64.44 61.81 65.57 60.13C66.88 58.17 68.94 57.17 71.67 57.17C78.73 57.17 79.49 64.1 79.49 67.08Z"/><path d="M5.97 28.84C6.19 28.84 6.37 29.01 6.4 29.22C6.97 33.4 10.32 36.03 15.65 36.03C21.64 36.03 24.56 34.02 24.56 29.89C24.56 26.84 22.63 25.13 18.09 24.18L12.34 22.94C4.79 21.32 1.27 17.7 1.27 11.56C1.27 4.32 6.67 0 15.71 0C24.07 0 29.78 4.35 30.47 11.99C30.49 12.24 30.29 12.46 30.03 12.46L24.54 12.44C24.32 12.44 24.13 12.26 24.11 12.04C23.71 8.38 20.53 5.97 15.6 5.97C10.67 5.97 7.88 7.85 7.88 11.55C7.88 13.19 8.51 15.51 14.01 16.7L19.36 17.83C27.08 19.44 31.17 23.6 31.17 29.89C31.17 37.34 25.22 41.96 15.66 41.96C6.1 41.96 0.22 37.45 0 29.33C0 29.09 0.19 28.89 0.44 28.88L5.98 28.83L5.97 28.84Z"/><path d="M45.93 24.77V6.93001C45.93 6.69001 45.73 6.49001 45.49 6.49001H38.31C38.07 6.49001 37.87 6.29001 37.87 6.05001V0.95001C37.87 0.71001 38.07 0.51001 38.31 0.51001H59.95C60.19 0.51001 60.39 0.71001 60.39 0.95001V6.06001C60.39 6.30001 60.19 6.50001 59.95 6.50001H52.81C52.57 6.50001 52.37 6.70001 52.37 6.94001V24.78C52.37 25.02 52.17 25.22 51.93 25.22H46.37C46.13 25.22 45.93 25.02 45.93 24.78H45.92L45.93 24.77Z"/><path d="M57.7 35.45H41.17C40.92 35.45 40.72 35.65 40.72 35.9V40.99C40.72 41.24 40.92 41.44 41.17 41.44H57.7C57.95 41.44 58.15 41.24 58.15 40.99V35.9C58.15 35.65 57.95 35.45 57.7 35.45Z"/><path d="M96.19 41.45C96.04 41.45 95.9 41.38 95.82 41.25L85.58 25.84L85.55 25.82H77.56C77.31 25.82 77.11 26.02 77.11 26.27V40.99C77.11 41.24 76.91 41.44 76.66 41.44H71.18C70.93 41.44 70.73 41.24 70.73 40.99V0.96001C70.73 0.71001 70.93 0.51001 71.18 0.51001H87.09C95.14 0.51001 100.34 5.45001 100.34 13.09C100.34 18.47 97.53 22.74 92.77 24.68C92.5 24.79 92.4 25.11 92.56 25.35L102.81 40.77C103.01 41.07 102.79 41.47 102.44 41.47H96.19V41.45ZM86.8 19.85C91.34 19.85 93.73 17.53 93.73 13.15C93.73 8.77001 91.27 6.50001 86.8 6.50001H77.55C77.3 6.50001 77.1 6.70001 77.1 6.95001V19.41C77.1 19.66 77.3 19.86 77.55 19.86H86.8V19.85Z"/><path d="M113.43 41.45H113.02C112.77 41.45 112.57 41.25 112.57 41V0.96001C112.57 0.71001 112.77 0.51001 113.02 0.51001H138.98C139.23 0.51001 139.43 0.71001 139.43 0.96001V6.05001C139.43 6.30001 139.23 6.50001 138.98 6.50001H119.41C119.16 6.50001 118.96 6.70001 118.96 6.95001V16.93C118.96 17.18 119.16 17.38 119.41 17.38H137.24C137.49 17.38 137.69 17.58 137.69 17.83V22.92C137.69 23.16 137.49 23.37 137.24 23.37H119.42C119.17 23.37 118.97 23.57 118.97 23.82V35.1C118.97 35.35 119.17 35.55 119.42 35.55H138.99C139.24 35.55 139.44 35.75 139.44 36V41.03C139.44 41.28 139.24 41.48 138.99 41.48H113.44L113.43 41.45Z"/><path d="M150.88 41.45H150.47C150.22 41.45 150.02 41.25 150.02 41V0.96001C150.02 0.71001 150.22 0.51001 150.47 0.51001H176.43C176.68 0.51001 176.88 0.71001 176.88 0.96001V6.05001C176.88 6.30001 176.68 6.50001 176.43 6.50001H156.86C156.61 6.50001 156.41 6.70001 156.41 6.95001V16.93C156.41 17.18 156.61 17.38 156.86 17.38H174.69C174.94 17.38 175.14 17.58 175.14 17.83V22.92C175.14 23.16 174.94 23.37 174.69 23.37H156.87C156.62 23.37 156.42 23.57 156.42 23.82V35.1C156.42 35.35 156.62 35.55 156.87 35.55H176.44C176.69 35.55 176.89 35.75 176.89 36V41.03C176.89 41.28 176.69 41.48 176.44 41.48H150.9L150.88 41.45Z"/><path d="M197.18 41.45H196.77C196.52 41.45 196.32 41.25 196.32 41V6.94001C196.32 6.69001 196.12 6.49001 195.87 6.49001H184.53C184.28 6.49001 184.08 6.29001 184.08 6.04001V0.96001C184.08 0.71001 184.28 0.51001 184.53 0.51001H214.54C214.79 0.51001 214.99 0.71001 214.99 0.96001V6.05001C214.99 6.30001 214.79 6.50001 214.54 6.50001H203.2C202.95 6.50001 202.75 6.70001 202.75 6.95001V41.02C202.75 41.27 202.55 41.47 202.3 41.47H197.17L197.18 41.45Z"/></svg></span>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <span class="nav-product">Support Hub</span>
+    </a>
+    <nav class="nav-links" id="stNavViews" aria-label="Main navigation"></nav>
+    <div class="nav-right">
+      <div class="sync-status" id="syncStatus">
+        <span class="sync-dot"></span>
+        <span class="sync-time" id="syncTime">Loading…</span>
+      </div>
+      <button class="icon-btn btn-refresh" onclick="refreshData()" title="Check for the latest data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span>Refresh</span></button>
+      <button class="icon-btn" onclick="stLockHub()" title="Sign out" aria-label="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+      <button class="icon-btn st-menu-btn" id="stMenuBtn" onclick="stToggleMobileNav()" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section id="lookup-view">
+    <div class="page-head">
+      <div class="eyebrow">Accounting Support Hub</div>
+      <h1 id="stPageTitle">All clients</h1>
+      <p class="hub-intro">Look up any client to see where they are with Street, Accounting and Spectre, and who is looking after them. Read-only, no Rocketlane access needed.</p>
+    </div>
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="searchInput" type="text" placeholder="Search client name, Network ID or a team member's name…" oninput="resetPaging(); renderResults()">
+      </div>
+      <div class="chips" id="chipRow"></div>
+      <div class="adv-filters" id="advFilterRow"></div>
+    </div>
+
+    <div class="results-count" id="resultsCount"></div>
+    <div class="results" id="resultsList">
+      <div class="empty-state">Loading Support Hub data…</div>
+    </div>
+    <div class="show-more-wrap" id="showMoreWrap"></div>
+  </section>
+
+  <section id="detail-view">
+    <button class="back-link" onclick="showLookup()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to search
+    </button>
+    <div id="detailContent"></div>
+  </section>
+
+</main>
+
+</div>
+
+<script>
+/* Google sign-in for the Support Hub, and the only route to the client data.
+
+   The client data lives in Firebase (Firestore), NOT in a file on this site. The
+   database rules (firestore.rules) only let a signed-in, verified Google account
+   from an allowed company domain read it, so the check happens on Google's
+   servers and can't be skipped by editing this page.
+
+   The Firebase settings below are public by design. They identify the project,
+   they don't grant access. */
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyCxbYo9H1n-sZtk-rdcqJWs0kDNJHTh0RQ',
+  authDomain: 'training-operations-dashboard.firebaseapp.com',
+  projectId: 'training-operations-dashboard',
+  storageBucket: 'training-operations-dashboard.firebasestorage.app',
+  messagingSenderId: '863068567521',
+  appId: '1:863068567521:web:20ca2546834e3384a004a0'
+};
+const ALLOWED_DOMAINS = ['agentsoftware.net', 'street.co.uk'];
+const DATA_COLLECTION = 'supportHub';
+window.hubSignedIn = false;
+
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var auth = null, db = null;
+
+  function show(state, title, text, err){
+    $('gateTitle').textContent = title;
+    $('gateText').textContent = text;
+    $('gateError').textContent = err || '';
+    $('gateSignIn').style.display = (state === 'signin' || state === 'denied') ? 'flex' : 'none';
+    $('gateSwitch').style.display = state === 'denied' ? 'block' : 'none';
+    $('gate-overlay').style.display = 'flex';
+    $('app-content').style.display = 'none';
+  }
+  function showSignIn(err){
+    show('signin', 'Welcome to the Support Hub', 'This is an internal tool. Sign in with your Street Group or Agent Software Google account.', err);
+  }
+  function domainOk(email){
+    var d = String(email || '').toLowerCase().split('@')[1];
+    return ALLOWED_DOMAINS.indexOf(d) !== -1;
+  }
+
+  if(typeof firebase === 'undefined'){
+    show('none', 'Unable to load sign in', 'Please check your internet connection and refresh the page.');
+    return;
+  }
+  firebase.initializeApp(FIREBASE_CONFIG);
+  auth = firebase.auth();
+  db = firebase.firestore();
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){});
+
+  window.hubSignIn = function(){
+    var provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    $('gateError').textContent = '';
+    auth.signInWithPopup(provider).catch(function(e){
+      if(e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request')) return;
+      $('gateError').textContent = e && e.code === 'auth/popup-blocked'
+        ? 'Your browser blocked the sign in window. Allow pop-ups for this page and try again.'
+        : 'Sign in did not work. Please try again.';
+    });
+  };
+  window.hubSwitchAccount = function(){
+    auth.signOut().then(function(){ window.hubSignIn(); });
+  };
+  window.stLockHub = function(){
+    auth.signOut().then(function(){ location.reload(); }, function(){ location.reload(); });
+  };
+
+  auth.onAuthStateChanged(function(user){
+    if(!user){
+      window.hubSignedIn = false;
+      showSignIn();
+      return;
+    }
+    if(!user.emailVerified || !domainOk(user.email)){
+      window.hubSignedIn = false;
+      show('denied', 'This account cannot use the Support Hub',
+        'You are signed in as ' + (user.email || 'an unknown account') + '. Only Street Group and Agent Software accounts can use this hub.');
+      return;
+    }
+    var first = !window.hubSignedIn;
+    window.hubSignedIn = true;
+    $('gate-overlay').style.display = 'none';
+    $('app-content').style.display = 'block';
+    if(first) loadData();
+  });
+
+  /* Reads the data. Returns {unchanged:true, generatedAt} when nothing new has
+     been synced since knownGeneratedAt (one tiny read), otherwise the full data. */
+  window.hubFetchData = async function(knownGeneratedAt){
+    var col = db.collection(DATA_COLLECTION);
+    if(knownGeneratedAt){
+      var m = await col.doc('meta').get();
+      if(m.exists && m.data().generatedAt === knownGeneratedAt) return { unchanged:true, generatedAt: knownGeneratedAt };
+    }
+    // One query, so every record comes from the same moment.
+    var snap = await col.get();
+    var meta = null, chunks = [];
+    snap.forEach(function(d){
+      if(d.id === 'meta') meta = d.data(); else chunks.push(d.data());
+    });
+    if(!meta) throw new Error('No data has been synced yet');
+    chunks.sort(function(a,b){ return a.index - b.index; });
+    if(chunks.length !== meta.chunkCount) throw new Error('Data incomplete (' + chunks.length + ' of ' + meta.chunkCount + ' parts)');
+    var companies = [];
+    chunks.forEach(function(c){ companies = companies.concat(JSON.parse(c.payload)); });
+    return {
+      generatedAt: meta.generatedAt,
+      companies: companies,
+      syncDiagnostics: meta.syncDiagnostics ? JSON.parse(meta.syncDiagnostics) : null
+    };
+  };
+})();
+</script>
+<script>
+/* Street Accounting Support Hub: front-end logic.
+   Data comes from Firebase (read after Google sign in), saved by scripts/sync-rocketlane.js
+   running on a schedule via .github/workflows/sync-rocketlane.yml. This file never
+   talks to Rocketlane directly and never sees an API key. */
+
+const FLAG_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg>';
+const today = new Date();
+let companies = [];
+let lastGeneratedAt = null;
+let syncDiagnostics = null;
+let currentDetailId = null;
+
+const PAGE_SIZE = 50;
+let visibleCount = PAGE_SIZE;
+const AUTO_REFRESH_MS = 10 * 60 * 1000; // re-check for new data every 10 minutes while the page is open
+const STALE_AFTER_HOURS = 2;            // show an amber warning if the last sync is older than this
+
+/* ---------------- helpers ---------------- */
+function esc(v){
+  return String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function has(v){ return v !== null && v !== undefined && v !== '' && v !== 'null'; }
+function val(v, fallback='Not recorded'){ return has(v) ? esc(v) : `<span class="muted">${fallback}</span>`; }
+function yesNo(b){ return b ? 'Yes' : 'No'; }
+function initials(name){
+  return String(name||'').split(/\s+/).filter(Boolean).slice(0,2).map(p=>p[0].toUpperCase()).join('');
+}
+function fmtDate(d){
+  if(!d) return null;
+  return new Date(d).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+}
+function daysBetween(a,b){ return Math.floor((b-a)/(1000*60*60*24)); }
+function timeAgo(date){
+  const mins = Math.round((Date.now() - date.getTime()) / 60000);
+  if(mins < 1) return 'just now';
+  if(mins < 60) return `${mins} min${mins===1?'':'s'} ago`;
+  const hrs = Math.floor(mins/60);
+  if(hrs < 24) return `${hrs} hour${hrs===1?'':'s'} ago`;
+  const days = Math.floor(hrs/24);
+  return `${days} day${days===1?'':'s'} ago`;
+}
+function acct(c){ return c.account || {}; }
+function fmtMoney(v){
+  if(!has(v)) return null;
+  const n = Number(String(v).replace(/[£,\s]/g,''));
+  return Number.isFinite(n) && String(v).trim() !== '' ? '£' + n.toLocaleString('en-GB', {maximumFractionDigits:0}) : String(v);
+}
+/* Previous CRM / Accounting software may come from one combined field or two separate ones. */
+function previousSoftwareText(c){
+  const a = acct(c);
+  const parts = [a.previousSoftware, a.previousCrm, a.previousAccountingSoftware].filter(has);
+  return parts.length ? Array.from(new Set(parts)).join(', ') : null;
+}
+/* Spectre details come from the Account record. Field types weren't confirmed when
+   this was built, so values may be Yes/No, a dropdown label or free text. */
+function spec(c){ return c.spectre || {}; }
+function isYesValue(v){ return has(v) && /^(yes|true|y)$/i.test(String(v).trim()); }
+function isNoValue(v){ return has(v) && /^(no|false|n)$/i.test(String(v).trim()); }
+function isSpectreClient(c){ return isYesValue(spec(c).spectreClient); }
+function spectrePill(v){
+  if(!has(v)) return val(null);
+  if(isYesValue(v)) return `<span class="live-pill live-pill--sm is-live">Yes</span>`;
+  if(isNoValue(v)) return `<span class="live-pill live-pill--sm is-not-live">No</span>`;
+  return `<span class="badge badge--segment">${esc(v)}</span>`;
+}
+/* Only ever links to a real URL that's stored in Rocketlane. Never builds one. */
+function hubspotHtml(v){
+  if(!has(v)) return val(null);
+  const s = String(v).trim();
+  if(/^https?:\/\/\S+$/i.test(s)) return `<a class="ext-link" href="${esc(s)}" target="_blank" rel="noopener">Open in HubSpot ↗</a>`;
+  return esc(s);
+}
+function hasRealRestart(c){
+  return !!(c.restart && c.restart.status && c.restart.status !== 'Never Restarted');
+}
+
+/* ---------------- data loading + auto refresh ---------------- */
+// How much useful information a client record holds (used to list the fullest records first).
+function infoScore(c){
+  const skip = new Set(['companyId','companyName','networkId']);
+  let n = 0;
+  (function walk(v, key){
+    if(skip.has(key)) return;
+    if(Array.isArray(v)){ if(v.length) n += 1; v.forEach(x=>{ if(x && typeof x === 'object') walk(x); }); return; }
+    if(v && typeof v === 'object'){ Object.keys(v).forEach(k=>walk(v[k], k)); return; }
+    if(has(v) && String(v).trim() !== '' && !/^(unknown|n\/a|none|-)$/i.test(String(v).trim())) n += 1;
+  })(c);
+  return n;
+}
+async function loadData({silent=false} = {}){
+  if(!window.hubSignedIn || !window.hubFetchData) return; // wait until Google sign in is done
+  const resultsList = document.getElementById('resultsList');
+  try {
+    const payload = await window.hubFetchData(lastGeneratedAt);
+    if(payload.unchanged){ updateSyncTime(); return; }
+    const changed = payload.generatedAt !== lastGeneratedAt;
+    companies = (payload.companies || []).slice();
+    companies.forEach(c=>{ c._info = infoScore(c); });
+    // Most complete records first; ties fall back to A to Z.
+    companies.sort((a,b)=> (b._info - a._info) || (a.companyName||'').localeCompare(b.companyName||'', 'en-GB'));
+    lastGeneratedAt = payload.generatedAt || null;
+    syncDiagnostics = payload.syncDiagnostics || null;
+    updateSyncTime();
+    if(silent && !changed) return;
+
+    renderChips();
+    renderAdvFilters();
+    if(currentDetailId !== null){
+      // Keep the person on the client they were looking at, just with fresher data.
+      if(companies.some(c=>c.companyId===currentDetailId)) showDetail(currentDetailId, {keepScroll:true});
+    }
+    renderResults();
+  } catch(err){
+    if(silent) return; // don't wipe the screen if a background check fails
+    document.getElementById('syncTime').textContent = 'Unable to load data';
+    document.getElementById('syncStatus').className = 'sync-status is-stale';
+    resultsList.innerHTML = `<div class="empty-state">Unable to load Support Hub data.<br>
+      Check your connection and that the last sync ran successfully. If it keeps happening, tell the training team.</div>`;
+    console.error('Support Hub data load failed:', err);
+  }
+}
+
+function updateSyncTime(){
+  const el = document.getElementById('syncTime');
+  const wrap = document.getElementById('syncStatus');
+  if(!lastGeneratedAt){ el.textContent = 'Last synced: unknown'; wrap.className = 'sync-status is-stale'; return; }
+  const d = new Date(lastGeneratedAt);
+  const stamp = d.toLocaleDateString('en-GB', {day:'numeric', month:'short'}) + ', ' + d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
+  const hoursOld = (Date.now() - d.getTime()) / 36e5;
+  const stale = hoursOld > STALE_AFTER_HOURS;
+  wrap.className = 'sync-status ' + (stale ? 'is-stale' : 'is-fresh');
+  el.textContent = `Updated ${timeAgo(d)}`;
+  wrap.title = `Last synced ${stamp}` + (stale ? '. This may be out of date, try Refresh.' : '.') + '\n' + syncDiagnosticsText();
+}
+
+function syncDiagnosticsText(){
+  const d = syncDiagnostics;
+  if(!d) return 'Syncs from Rocketlane automatically, roughly every 30 to 60 minutes.';
+  const withAccounting = d.companiesFetchedFromRocketlane - d.companiesWithNoAccountingProjectFound;
+  return `Syncs from Rocketlane automatically, roughly every 30 to 60 minutes.\n` +
+    `${d.companiesWrittenToSupportHub} companies synced, ${withAccounting} with Accounting data.`;
+}
+
+function refreshData(){
+  document.getElementById('syncTime').textContent = 'Checking for latest data…';
+  loadData();
+}
+
+setInterval(()=>loadData({silent:true}), AUTO_REFRESH_MS);
+setInterval(updateSyncTime, 60 * 1000); // keep "Updated X mins ago" ticking
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) loadData({silent:true}); });
+
+
+/* ---------------- (ACCOUNTING) 🏷️ Internal Status Tag mapping ---------------- */
+/* Maps Rocketlane's "Internal Status Tag" choice field straight onto tone + guidance.
+   The tag is the master Accounting status where it's set. */
+const STATUS_TAG_CONFIG = [
+  { match:'Awaiting Intro Call', tone:'onboarding',
+    guidance:'Client has signed up for Accounting but hasn’t had their intro call yet. Route any setup questions to their Accounting Owner rather than answering them directly.' },
+  { match:'Training Phase', tone:'onboarding',
+    guidance:'Client is in Accounting product training. Direct workflow and setup questions back to their onboarding project rather than teaching baseline Accounting concepts over Live Chat.' },
+  { match:'Awaiting Bridge Second Cut', tone:'onboarding',
+    guidance:'Client is waiting on their second data migration cut. Don’t advise on data that may still change. Route migration questions to their Accounting Owner.' },
+  { match:'Awaiting OB Call Booking', tone:'onboarding',
+    guidance:'Client still needs their Opening Balance call booked. Direct Accounting setup, configuration and onboarding questions back to their Accounting project board.' },
+  { match:'Onboarding in Progress', tone:'onboarding',
+    guidance:'Client is going through Accounting onboarding. Direct Accounting setup, configuration and onboarding questions back to their Accounting project board.' },
+  { match:'30 Days Post Go-Live Support', tone:'recent', useDayCounter:true,
+    guidance:'Client is still within their 30-day post-go-live support period. For onboarding-related workflow queries, direct them back to their Accounting project.' },
+  { match:'Live / Archive', tone:'live',
+    guidance:'Client is outside their Accounting onboarding support period. Support can help with normal Street Accounting product and workflow queries.' },
+  { match:'Opt-Out Confirmed / Archive', tone:'optout',
+    guidance:'Client is not proceeding with Street Accounting. No onboarding routing applies. Only refer to the opt-out reason if the client raises it again.' },
+  { match:'Churned / Archived', tone:'optout',
+    guidance:'Client has churned from Street Accounting. No onboarding routing applies. Check internal notes before any Accounting discussion.' },
+  { match:'Nuking and Accounting Reset / Option 1: Manual Reconciliation', tone:'restart',
+    guidance:'Client’s Accounting setup is being reset (manual reconciliation route). Check their current status before giving advice based on historical Accounting data.' },
+  { match:'Nuking and Accounting Reset / Option 2: Clear Accounting & Restart', tone:'restart',
+    guidance:'Client’s Accounting setup is being reset (clear account route). Check their current status before giving advice based on historical Accounting data.' },
+  { match:'Closed / None Responder', tone:'optout',
+    guidance:'Client went unresponsive during Accounting onboarding. No active routing applies. Check internal notes before re-engaging.' },
+  { match:'Slow Mover', tone:'slow',
+    guidance:'Client is live but using Accounting lightly. Support can handle normal queries. Flag to the Accounting Owner if a refresher session would help.' },
+  { match:'Client Accounting Reconciliation', tone:'recon',
+    guidance:'Client is working with the Accounting team on a reconciliation issue. Check the reconciliation details below before advising them to reverse, delete, void or alter historic transactions.' }
+];
+
+const TONE_BADGE = {
+  live:'badge--live', onboarding:'badge--onboarding', recent:'badge--recent', recon:'badge--recon',
+  restart:'badge--restart', optout:'badge--optout', slow:'badge--slow', neutral:'badge--segment', none:'badge--none'
+};
+
+function lookupStatusTag(tag){
+  if(!tag) return null;
+  return STATUS_TAG_CONFIG.find(t => tag === t.match) || null;
+}
+
+/* ---------------- Accounting routing (Rules 1–7) ---------------- */
+function getRouting(c){
+  const tagConfig = lookupStatusTag(c.internalStatusTag);
+  if(tagConfig){
+    let detail = '';
+    let dayNum;
+    if(tagConfig.useDayCounter && c.goLiveDate){
+      dayNum = daysBetween(new Date(c.goLiveDate), today);
+      detail = `Day ${dayNum} of 30 · Went live ${fmtDate(c.goLiveDate)}`;
+    } else if(tagConfig.tone==='recon' && c.reconciliation){
+      detail = [c.reconciliation.route && `Route: ${c.reconciliation.route}`, c.reconciliation.dateRaised && `Raised ${fmtDate(c.reconciliation.dateRaised)}`].filter(Boolean).join(' · ');
+    } else if(hasRealRestart(c)){
+      detail = [c.restart.route, c.restart.date && `Restarted ${fmtDate(c.restart.date)}`].filter(Boolean).join(' · ');
+    } else if(c.onboardingProject && c.onboardingProject.targetGoLive){
+      detail = `Target go-live: ${fmtDate(c.onboardingProject.targetGoLive)}`;
+    } else if(c.goLiveDate){
+      detail = `Went live ${fmtDate(c.goLiveDate)}`;
+    }
+    let cta = null;
+    if(tagConfig.tone==='recon') cta = 'Open Reconciliation Project';
+    else if(['restart','onboarding','recent'].includes(tagConfig.tone)) cta = 'Open Accounting Project';
+    return { tone:tagConfig.tone, label:c.internalStatusTag, detail, guidance:tagConfig.guidance, cta, dayNum };
+  }
+
+  // Fallback: no Internal Status Tag recorded, so derive from the raw fields instead.
+  if(c.reconciliation && c.reconciliation.status !== 'Closed'){
+    return {
+      tone:'recon', label:'Accounting Reconciliation Active',
+      detail:[c.reconciliation.route && `Route: ${c.reconciliation.route}`, c.reconciliation.dateRaised && `Raised ${fmtDate(c.reconciliation.dateRaised)}`].filter(Boolean).join(' · '),
+      guidance:'Client is working with the Accounting team on a reconciliation issue. Check the reconciliation details below before advising them to reverse, delete, void or alter historic transactions.',
+      cta:'Open Reconciliation Project'
+    };
+  }
+  if(hasRealRestart(c) && c.restart.status !== 'Restart Completed'){
+    return {
+      tone:'restart', label:'Accounting Restart / Reset',
+      detail:[c.restart.route, c.restart.date && `Restarted ${fmtDate(c.restart.date)}`].filter(Boolean).join(' · '),
+      guidance:'Client’s Accounting setup has recently been restarted or reset. Check their current status before giving advice based on historical Accounting data.',
+      cta:'Open Accounting Project'
+    };
+  }
+  if(c.optOut){
+    return {
+      tone:'optout', label:'Accounting Opted Out', detail:c.optOut.type,
+      guidance:'Client is not proceeding with Street Accounting. No onboarding routing applies. Only refer to the opt-out reason if the client raises it again.',
+      cta:null
+    };
+  }
+  if(!c.agentLiveWithAccounting && c.onboardingProject){
+    return {
+      tone:'onboarding', label:'Accounting Onboarding',
+      detail:c.onboardingProject.targetGoLive ? `Target go-live: ${fmtDate(c.onboardingProject.targetGoLive)}` : '',
+      guidance:'Client is going through Accounting onboarding. Direct Accounting setup, configuration and onboarding questions back to their Accounting project board.',
+      cta:'Open Accounting Project'
+    };
+  }
+  if(c.agentLiveWithAccounting && c.goLiveDate){
+    const dayNum = daysBetween(new Date(c.goLiveDate), today);
+    if(dayNum>=0 && dayNum<=30){
+      return {
+        tone:'recent', label:'Post-Go-Live Support',
+        detail:`Day ${dayNum} of 30 · Went live ${fmtDate(c.goLiveDate)}`,
+        guidance:'Client is still within their 30-day post-go-live support period. For onboarding-related workflow queries, direct them back to their Accounting project.',
+        cta:'Open Accounting Project', dayNum
+      };
+    }
+  }
+  if(c.agentLiveWithAccounting || c.accountingStatus === 'Live'){
+    return {
+      tone:'live', label:'Live with Accounting',
+      detail:c.goLiveDate ? `Went live ${fmtDate(c.goLiveDate)}` : '',
+      guidance:'Client is outside their Accounting onboarding support period. Support can help with normal Street Accounting product and workflow queries.',
+      cta:null
+    };
+  }
+  if(c.accountingStatus){
+    return { tone:'neutral', label:`Accounting: ${c.accountingStatus}`, detail:'', guidance:'', cta:null };
+  }
+  return { tone:'none', label:'No Accounting record', detail:'', guidance:'', cta:null, empty:true };
+}
+
+/* ---------------- "who's dealing with it" ---------------- */
+/* These rules decide which ONE person shows as the go-to contact in each lane.
+   Everyone else involved still appears in the Client team section on the detail page. */
+function getAccountingContact(c, routing){
+  if(routing.tone==='recon' && c.reconciliation && c.reconciliation.specialist){
+    return { name:c.reconciliation.specialist, role:'Reconciliation Specialist' };
+  }
+  if(c.accountingOwner) return { name:c.accountingOwner, role:'Accounting Owner' };
+  if(c.csm) return { name:c.csm, role:'Customer Success Manager (Accounting)' };
+  return null;
+}
+
+function getStreetLane(c){
+  const status = c.streetStatus;
+  const onboarding = status === 'Onboarding' || (!status && !c.agentLiveWithStreet && c.onboardingSpecialist);
+  let tone = 'neutral';
+  if(status === 'Active') tone = 'live';
+  else if(status === 'Onboarding') tone = 'onboarding';
+  else if(status === 'Test Account') tone = 'optout';
+
+  let contact = null;
+  if(onboarding && c.onboardingSpecialist) contact = { name:c.onboardingSpecialist, role:'Onboarding Specialist' };
+  else if(c.csmStreet) contact = { name:c.csmStreet, role:'Customer Success Manager' };
+  else if(c.onboardingSpecialist) contact = { name:c.onboardingSpecialist, role:'Onboarding Specialist' };
+
+  let guidance = '';
+  if(status === 'Onboarding') guidance = 'Still onboarding with Street. Send setup and go-live questions to their Onboarding Specialist.';
+  else if(status === 'Active') guidance = 'Live with Street. Support can help with day-to-day product questions. Account or commercial queries go to their Customer Success Manager.';
+  else if(status === 'Test Account') guidance = 'This is a test account, not a live client.';
+
+  const detail = c.streetGoLiveDate ? `Went live ${fmtDate(c.streetGoLiveDate)}` : '';
+  const empty = !status && !contact;
+  return { tone: empty ? 'none' : tone, label: status || (empty ? 'No Street status' : 'Status not recorded'), contact, guidance, detail, empty };
+}
+
+function getClientTeam(c, streetContact, accountingContact){
+  const roles = [
+    [c.onboardingSpecialist, 'Onboarding Specialist', 'Street'],
+    [c.csmStreet, 'Customer Success Manager', 'Street'],
+    [c.accountingOwner, 'Accounting Owner', 'Accounting'],
+    [c.csm, 'Customer Success Manager', 'Accounting'],
+    [c.reconciliation && c.reconciliation.specialist, 'Reconciliation Specialist', 'Accounting'],
+    [c.training && c.training.trainer, 'Last Trainer', 'Training'],
+    [acct(c).bdm, 'Business Development Manager', 'Sales'],
+    [spec(c).csmSpectre, 'Customer Success Manager', 'Spectre'],
+  ];
+  const byName = new Map();
+  roles.forEach(([name, role, area])=>{
+    if(!has(name)) return;
+    if(!byName.has(name)) byName.set(name, { name, roles:[] });
+    byName.get(name).roles.push(`${role} (${area})`);
+  });
+  const current = new Set([streetContact && streetContact.name, accountingContact && accountingContact.name].filter(Boolean));
+  return Array.from(byName.values()).map(p=>({ ...p, current:current.has(p.name) }))
+    .sort((a,b)=>Number(b.current)-Number(a.current));
+}
+
+/* ---------------- filters ---------------- */
+const filters = [
+  {key:'all', label:'All'},
+  {key:'onboarding', label:'Accounting Onboarding'},
+  {key:'recent', label:'Recently Live'},
+  {key:'recon', label:'Reconciliation'},
+  {key:'restart', label:'Restarted'},
+  {key:'flag', label:'Red Flag'},
+  {key:'slow', label:'Slow Mover'},
+  {key:'streetOnboarding', label:'Street Onboarding'},
+  {key:'live', label:'Live Accounting'},
+  {key:'optout', label:'Opted Out'},
+  {key:'spectre', label:'Spectre Clients'}
+];
+let activeFilter = 'all';
+
+function resetPaging(){ visibleCount = PAGE_SIZE; }
+
+function renderChips(){
+  const row = document.getElementById('chipRow');
+  row.innerHTML = '';
+  filters.forEach(f=>{
+    const el = document.createElement('button');
+    el.className = 'chip' + (activeFilter===f.key ? ' active' : '');
+    el.textContent = f.label;
+    el.onclick = ()=>{ activeFilter = f.key; resetPaging(); renderChips(); renderResults(); };
+    row.appendChild(el);
+  });
+}
+
+function matchesFilter(c, routing){
+  if(activeFilter==='all') return true;
+  if(activeFilter==='flag') return c.redFlag;
+  if(activeFilter==='streetOnboarding') return c.streetStatus === 'Onboarding';
+  if(activeFilter==='spectre') return isSpectreClient(c);
+  return routing.tone===activeFilter;
+}
+
+function teamNames(c){
+  return [c.accountingOwner, c.onboardingSpecialist, c.csmStreet, c.csm, c.reconciliation && c.reconciliation.specialist, c.training && c.training.trainer, acct(c).bdm, spec(c).csmSpectre].filter(has);
+}
+
+/* ---------------- filters for every field on the client card ----------------
+   Each def: key, group, label, type, getValue(c).
+   Types: 'dynamic' (dropdown of values found in the data, plus "Not recorded"),
+          'boolean' (Yes / No), 'bands' (fixed ranges), 'presence' (Recorded / Not recorded),
+          'text' (type-ahead "contains" box, with tidied suggestions). */
+const NONE = '__none__';
+const UNIT_BANDS = ['1 to 99','100 to 249','250 to 499','500 to 999','1,000+'];
+const BRANCH_BANDS = ['1 branch','2 to 5 branches','6+ branches'];
+function unitBand(u){
+  if(!has(u)) return null; const n = Number(u); if(!Number.isFinite(n) || n <= 0) return null;
+  return n < 100 ? UNIT_BANDS[0] : n < 250 ? UNIT_BANDS[1] : n < 500 ? UNIT_BANDS[2] : n < 1000 ? UNIT_BANDS[3] : UNIT_BANDS[4];
+}
+function branchBand(b){
+  if(!has(b)) return null; const n = Number(b); if(!Number.isFinite(n) || n <= 0) return null;
+  return n === 1 ? BRANCH_BANDS[0] : n <= 5 ? BRANCH_BANDS[1] : BRANCH_BANDS[2];
+}
+
+/* ---------------- smart "contains" filters ----------------
+   Some fields (previous software, bank provider, people) hold several values in one
+   box, with inconsistent spelling. Instead of a dropdown with hundreds of near-duplicate
+   options, these use a type-ahead box: type part of a name and every client whose value
+   CONTAINS it is shown. The suggestion list underneath splits combined values apart and
+   tidies spelling, so "Alto", "Alto, Xero" and "Vebra Alto" all count towards "Alto". */
+function normText(s){ return String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+function textMatches(haystack, query){
+  const words = normText(query).split(' ').filter(Boolean);
+  if(!words.length) return true;
+  const hay = normText(haystack);
+  const compact = hay.replace(/ /g, '');
+  return words.every(w => hay.includes(w) || compact.includes(w));   // every word must appear, in any order
+}
+/* Split "Alto, Xero", "Alto & Jupix", "Alto; Agency Pilot", "Alto / Rezi" into single names. */
+function splitList(s){
+  // Splits on commas, semicolons, slashes, "&", "+" and "and", but never inside brackets,
+  // so "Vebra Alto (sales/lettings)" stays together.
+  const parts = [];
+  let depth = 0, cur = '';
+  const str = String(s ?? '');
+  for(let i = 0; i < str.length; i++){
+    const ch = str[i];
+    if(ch === '(') depth++;
+    if(ch === ')') depth = Math.max(0, depth - 1);
+    const isAnd = depth === 0 && /^\sand\s/i.test(str.slice(i, i + 5)) ;
+    if(depth === 0 && (',;/&+'.includes(ch))){ parts.push(cur); cur = ''; continue; }
+    if(isAnd){ parts.push(cur); cur = ''; i += 4; continue; }
+    cur += ch;
+  }
+  parts.push(cur);
+  return parts.map(x=>x.trim()).filter(Boolean);
+}
+/* "Alto Alto" or "NatWest NatWest" (a value pasted twice) becomes one. */
+function collapseRepeat(s){
+  const m = String(s).trim().match(/^(.+?)(?:\s+\1)+$/i);
+  return m ? m[1] : String(s).trim();
+}
+function cleanName(n){
+  if(!has(n) || /^not assigned$/i.test(String(n).trim())) return null;
+  return String(n).replace(/\s*\(no longer active\)\s*/i, '').trim() || null;
+}
+function isInactiveName(n){ return has(n) && /\(no longer active\)/i.test(String(n)); }
+
+const SOFTWARE_ALIASES = [
+  [/^start[\s-]*up$/i, 'Start up'],
+  [/^none\s*[\(\/]?\s*start[\s-]*up\)?$/i, 'Start up'],
+  [/^agent\s*os$/i, 'AgentOS'],
+];
+function softwareTokens(c){
+  const a = acct(c);
+  const out = [];
+  [a.previousSoftware, a.previousCrm, a.previousAccountingSoftware].filter(has).forEach(raw=>{
+    splitList(raw).forEach(t=>{
+      t = collapseRepeat(t);
+      const alias = SOFTWARE_ALIASES.find(([re])=>re.test(t));
+      out.push(alias ? alias[1] : t);
+    });
+  });
+  const seen = new Set();
+  return out.filter(t=>{ const k = normText(t).replace(/ /g,''); if(seen.has(k)) return false; seen.add(k); return true; });
+}
+const BANK_ALIASES = [
+  [/barcl|barcle/i, 'Barclays'],
+  [/nat\s*west/i, 'NatWest'],
+  [/ll?[oy]{1,2}ds/i, 'Lloyds'],
+  [/hsbc/i, 'HSBC'],
+  [/\bmetro/i, 'Metro Bank'],
+  [/\brbs\b/i, 'RBS'],
+  [/bank[\s_]of[\s_]scotland/i, 'Bank of Scotland'],
+  [/virgin/i, 'Virgin Money'],
+  [/santander/i, 'Santander'],
+  [/coutts/i, 'Coutts'],
+  [/revolut/i, 'Revolut'],
+  [/zempler/i, 'Zempler'],
+  [/handelsbanken/i, 'Handelsbanken'],
+  [/calmony/i, 'Calmony'],
+  [/griffin/i, 'Griffin Bank'],
+  [/pay\s*prop/i, 'PayProp'],
+];
+function bankTokens(c){
+  const raw = acct(c).bankProvider;
+  if(!has(raw)) return [];
+  const found = BANK_ALIASES.filter(([re])=>re.test(raw)).map(([,label])=>label);
+  if(found.length) return found;
+  return splitList(String(raw).replace(/_/g,' ')).map(collapseRepeat);
+}
+/* What the box is searched against: the raw wording (so typos still match what was typed)
+   plus the tidied names (so "barclays" also finds "Barcleys"). */
+function softwareText(c){ const t = softwareTokens(c); return t.length ? [previousSoftwareText(c), ...t].join(' | ') : ''; }
+function bankText(c){ const raw = acct(c).bankProvider; return has(raw) ? [raw, ...bankTokens(c)].join(' | ') : ''; }
+function singleToken(getter){ return c=>{ const n = cleanName(getter(c)); return n ? [n] : []; }; }
+
+function filterOptionIndex(def){
+  const byKey = new Map();
+  companies.forEach(c=>{
+    const seen = new Set();
+    def.getTokens(c).forEach(label=>{
+      const key = normText(label).replace(/ /g,'');
+      if(!key || seen.has(key)) return;
+      seen.add(key);
+      if(!byKey.has(key)) byKey.set(key, { count:0, spellings:new Map() });
+      const e = byKey.get(key);
+      e.count++;
+      e.spellings.set(label, (e.spellings.get(label)||0) + 1);
+    });
+  });
+  const list = [];
+  byKey.forEach(e=>{
+    const label = Array.from(e.spellings.entries()).sort((a,b)=>b[1]-a[1])[0][0];
+    if(label.length <= 40) list.push({ label, count:e.count });   // very long free-text answers stay searchable but aren't suggested
+  });
+  return list.sort((a,b)=>b.count-a.count || a.label.localeCompare(b.label,'en-GB'));
+}
+
+const ADV_FILTER_DEFS = [
+  // Street
+  { key:'streetStatus', group:'Street', label:'Street Status', type:'dynamic', getValue:c=>c.streetStatus },
+  { key:'streetContact', group:'Street', label:'Street go-to contact', type:'dynamic', getValue:c=>{ const s = getStreetLane(c); return s.contact ? s.contact.name : null; } },
+  { key:'agentLiveWithStreet', group:'Street', label:'Live with Street', type:'boolean', getValue:c=>c.agentLiveWithStreet },
+  { key:'segment', group:'Street', label:'Segment', type:'dynamic', getValue:c=>c.segment },
+  { key:'units', group:'Street', label:'Managed units', type:'bands', options:UNIT_BANDS, getValue:c=>unitBand(c.units) },
+  { key:'branches', group:'Street', label:'Branches', type:'bands', options:BRANCH_BANDS, getValue:c=>branchBand(c.branches) },
+  { key:'networkId', group:'Street', label:'Network ID', type:'presence', getValue:c=>has(c.networkId) },
+  // Accounting
+  { key:'accountingStatus', group:'Accounting', label:'Accounting Status', type:'dynamic', noNone:true, getValue:c=>getRouting(c).label },
+  { key:'accountingContact', group:'Accounting', label:'Accounting go-to contact', type:'dynamic', getValue:c=>{ const r = getRouting(c); if(r.empty) return null; const a = getAccountingContact(c, r); return a ? a.name : null; } },
+  { key:'agentLiveWithAccounting', group:'Accounting', label:'Live with Accounting', type:'boolean', getValue:c=>c.agentLiveWithAccounting },
+  { key:'clientAccountingEnabled', group:'Accounting', label:'Client Accounting Enabled', type:'boolean', getValue:c=>c.clientAccountingEnabled },
+  { key:'streetPaymentsClient', group:'Accounting', label:'Street Payments', type:'boolean', getValue:c=>c.streetPayments && c.streetPayments.customer },
+  { key:'redFlag', group:'Accounting', label:'Red flag (additional support)', type:'boolean', getValue:c=>c.redFlag },
+  // Spectre
+  { key:'spectreClient', group:'Spectre', label:'Spectre Client', type:'boolean', getValue:c=>isSpectreClient(c) },
+  { key:'csmSpectre', group:'Spectre', label:'Customer Success Manager (Spectre)', type:'dynamic', getValue:c=>spec(c).csmSpectre },
+  { key:'spectreSales', group:'Spectre', label:'Spectre Sales', type:'dynamic', getValue:c=>spec(c).sales },
+  { key:'spectreLettings', group:'Spectre', label:'Spectre Lettings', type:'dynamic', getValue:c=>spec(c).lettings },
+  { key:'spectreSocial', group:'Spectre', label:'Spectre Social', type:'dynamic', getValue:c=>spec(c).social },
+  { key:'spectreEmail', group:'Spectre', label:'Spectre Email', type:'dynamic', getValue:c=>spec(c).email },
+  { key:'spectrePropertyReports', group:'Spectre', label:'Spectre Property Reports', type:'dynamic', getValue:c=>spec(c).propertyReports },
+  // Client team (type-ahead boxes)
+  { key:'csmStreet', group:'Client team', label:'Customer Success Manager (Street)', type:'text', placeholder:'Type a name…',
+    getTokens:singleToken(c=>c.csmStreet) },
+  { key:'accountingOwner', group:'Client team', label:'Accounting Owner', type:'text', placeholder:'Type a name…',
+    getTokens:singleToken(c=>c.accountingOwner) },
+  { key:'onboardingSpecialist', group:'Client team', label:'Onboarding Specialist', type:'text', placeholder:'Type a name…',
+    getTokens:singleToken(c=>c.onboardingSpecialist) },
+  { key:'bdm', group:'Client team', label:'BDM (Business Development Manager)', type:'text', placeholder:'Type a name…',
+    getTokens:singleToken(c=>acct(c).bdm) },
+  { key:'person', group:'Client team', label:'Anyone on the client team', type:'text', placeholder:'Type a name…',
+    getTokens:c=>Array.from(new Set(teamNames(c).map(cleanName).filter(Boolean))) },
+  // Account details (type-ahead boxes: "contains" searches)
+  { key:'previousSoftware', group:'Account details', label:'Previous software contains', type:'text', contains:true, placeholder:'e.g. Alto, Jupix, Xero…',
+    getTokens:softwareTokens, getText:softwareText },
+  { key:'migration', group:'Account details', label:'Migration contains', type:'text', contains:true, placeholder:'e.g. Manual…',
+    getTokens:c=>has(acct(c).migration) ? [String(acct(c).migration)] : [] },
+  { key:'bankProvider', group:'Account details', label:'Bank provider contains', type:'text', contains:true, placeholder:'e.g. Barclays, NatWest…',
+    getTokens:bankTokens, getText:bankText },
+];
+ADV_FILTER_DEFS.forEach(d=>{
+  if(d.type === 'text' && !d.getText) d.getText = c=>d.getTokens(c).join(' | ');
+});
+const FILTER_GROUPS = ['Street', 'Accounting', 'Spectre', 'Client team', 'Account details'];
+let advFilters = {};
+let filterPanelOpen = (()=>{ try { return localStorage.getItem('supportHubFiltersOpen') === '1'; } catch(e){ return false; } })();
+
+function filterDef(key){ return ADV_FILTER_DEFS.find(d=>d.key===key); }
+
+function optionText(def, value){
+  if(value === NONE) return 'Not recorded';
+  if(def.type === 'boolean') return value === 'yes' ? 'Yes' : 'No';
+  if(def.type === 'presence') return value === 'yes' ? 'Recorded' : 'Not recorded';
+  if(def.type === 'text' && def.contains) return `contains “${value}”`;
+  return value;
+}
+
+function setFilter(key, value){
+  advFilters[key] = value || '';
+  resetPaging();
+  renderAdvFilters();
+  renderResults();
+}
+/* Used while typing in a type-ahead box: updates the results and the filter pills
+   without rebuilding the panel, so the cursor stays where it is. */
+function setTextFilterLive(key, value){
+  advFilters[key] = value || '';
+  resetPaging();
+  renderFilterBar();
+  renderResults();
+}
+
+function renderFilterBar(){
+  const host = document.getElementById('filterBarHost');
+  if(!host) return;
+  host.innerHTML = '';
+  const activeKeys = Object.keys(advFilters).filter(k=>advFilters[k]);
+
+  const bar = document.createElement('div');
+  bar.className = 'filter-bar';
+  const toggle = document.createElement('button');
+  toggle.className = 'filter-toggle' + (filterPanelOpen ? ' is-open' : '');
+  toggle.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+    ${filterPanelOpen ? 'Hide filters' : 'More filters'}${activeKeys.length ? ` <span class="filter-count">${activeKeys.length}</span>` : ''}`;
+  toggle.onclick = ()=>{
+    filterPanelOpen = !filterPanelOpen;
+    try { localStorage.setItem('supportHubFiltersOpen', filterPanelOpen ? '1' : '0'); } catch(e){}
+    renderAdvFilters();
+  };
+  bar.appendChild(toggle);
+
+  activeKeys.forEach(k=>{
+    const def = filterDef(k); if(!def) return;
+    const pill = document.createElement('button');
+    pill.className = 'active-filter';
+    pill.title = 'Remove this filter';
+    pill.innerHTML = `<span class="active-filter-label">${esc(def.label.replace(/ contains$/, ''))}:</span> ${esc(optionText(def, advFilters[k]))} <span class="active-filter-x" aria-hidden="true">×</span>`;
+    pill.onclick = ()=>setFilter(k, '');
+    bar.appendChild(pill);
+  });
+
+  if(activeKeys.length){
+    const clearBtn = document.createElement('button');
+    clearBtn.className = 'adv-filters-clear';
+    clearBtn.textContent = 'Clear all';
+    clearBtn.onclick = ()=>{ advFilters = {}; resetPaging(); renderAdvFilters(); renderResults(); };
+    bar.appendChild(clearBtn);
+  } else {
+    const hint = document.createElement('span');
+    hint.className = 'filter-hint';
+    hint.textContent = 'Tip: click any status, person or detail on a client card to filter by it.';
+    bar.appendChild(hint);
+  }
+  host.appendChild(bar);
+}
+
+/* One type-ahead box: type to narrow, pick a suggestion or just leave what you typed. */
+function buildTextFilterField(def){
+  const options = filterOptionIndex(def);
+  const wrap = document.createElement('div');
+  wrap.className = 'filter-field filter-field--text';
+  const inputId = 'ff-' + def.key;
+  wrap.innerHTML = `<label for="${esc(inputId)}">${esc(def.label)}</label>`;
+
+  const box = document.createElement('div');
+  box.className = 'combo';
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.id = inputId;
+  input.autocomplete = 'off';
+  input.spellcheck = false;
+  input.placeholder = def.placeholder || 'Type to search…';
+  input.setAttribute('role', 'combobox');
+  input.setAttribute('aria-expanded', 'false');
+  input.setAttribute('aria-autocomplete', 'list');
+  const current = advFilters[def.key];
+  input.value = current === NONE ? 'Not recorded' : (current || '');
+  input.classList.toggle('active', !!current);
+
+  const clear = document.createElement('button');
+  clear.type = 'button';
+  clear.className = 'combo-clear';
+  clear.setAttribute('aria-label', 'Clear this filter');
+  clear.textContent = '×';
+  clear.hidden = !current;
+
+  const list = document.createElement('div');
+  list.className = 'combo-list';
+  list.setAttribute('role', 'listbox');
+  list.hidden = true;
+
+  let activeIdx = -1;
+  let shown = [];
+
+  const currentValue = ()=>{
+    const t = input.value.trim();
+    return normText(t) === 'not recorded' ? NONE : t;
+  };
+  const apply = ()=>{
+    const v = currentValue();
+    input.classList.toggle('active', !!v);
+    clear.hidden = !v;
+    setTextFilterLive(def.key, v);
+  };
+  const countMatches = q=>{
+    let n = 0;
+    companies.forEach(c=>{ if(textMatches(def.getText(c), q)) n++; });
+    return n;
+  };
+  const close = ()=>{ list.hidden = true; input.setAttribute('aria-expanded','false'); activeIdx = -1; };
+  const pick = label=>{ input.value = label; apply(); close(); };
+
+  const renderList = ()=>{
+    const q = input.value.trim();
+    const typing = q && normText(q) !== 'not recorded';
+    shown = options.filter(o=>!typing || textMatches(o.label, q)).slice(0, 60);
+    const items = [];
+    if(!typing || 'not recorded'.includes(normText(q))) items.push({ label:'Not recorded', count:companies.filter(c=>!has(def.getText(c))).length, special:true });
+    shown.forEach(o=>items.push(o));
+    activeIdx = -1;
+    list.innerHTML = '';
+    if(typing){
+      const head = document.createElement('div');
+      head.className = 'combo-head';
+      const n = countMatches(q);
+      head.textContent = `${n.toLocaleString('en-GB')} client${n===1?'':'s'} contain “${q}”`;
+      list.appendChild(head);
+    }
+    if(!items.length){
+      const none = document.createElement('div');
+      none.className = 'combo-empty';
+      none.textContent = 'No suggestions. Whatever you type is still searched for.';
+      list.appendChild(none);
+    }
+    items.forEach(o=>{
+      const opt = document.createElement('div');
+      opt.className = 'combo-option' + (o.special ? ' is-special' : '');
+      opt.setAttribute('role', 'option');
+      opt.innerHTML = `<span>${esc(o.label)}</span><span class="combo-count">${o.count.toLocaleString('en-GB')}</span>`;
+      opt.onmousedown = e=>e.preventDefault();       // keep focus in the box
+      opt.onclick = ()=>pick(o.label);
+      list.appendChild(opt);
+    });
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  };
+  const highlight = ()=>{
+    const opts = list.querySelectorAll('.combo-option');
+    opts.forEach((o,i)=>o.classList.toggle('is-active', i === activeIdx));
+    if(opts[activeIdx]) opts[activeIdx].scrollIntoView({ block:'nearest' });
+  };
+
+  input.addEventListener('focus', renderList);
+  input.addEventListener('input', ()=>{ apply(); renderList(); });
+  input.addEventListener('keydown', e=>{
+    const opts = list.querySelectorAll('.combo-option');
+    if(e.key === 'ArrowDown'){ e.preventDefault(); if(list.hidden) renderList(); activeIdx = Math.min(opts.length-1, activeIdx+1); highlight(); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); activeIdx = Math.max(0, activeIdx-1); highlight(); }
+    else if(e.key === 'Enter'){ if(activeIdx >= 0 && opts[activeIdx]){ e.preventDefault(); opts[activeIdx].click(); } else close(); }
+    else if(e.key === 'Escape'){ close(); }
+  });
+  clear.onclick = ()=>{ input.value = ''; apply(); input.focus(); renderList(); };
+
+  box.appendChild(input);
+  box.appendChild(clear);
+  box.appendChild(list);
+  wrap.appendChild(box);
+  return wrap;
+}
+/* Close any open suggestion list when clicking elsewhere. */
+document.addEventListener('mousedown', e=>{
+  document.querySelectorAll('.combo-list').forEach(l=>{
+    if(!l.parentElement.contains(e.target)){ l.hidden = true; const i = l.parentElement.querySelector('input'); if(i) i.setAttribute('aria-expanded','false'); }
+  });
+});
+
+function renderAdvFilters(){
+  const row = document.getElementById('advFilterRow');
+  if(!row) return;
+  row.innerHTML = '';
+  const barHost = document.createElement('div');
+  barHost.id = 'filterBarHost';
+  row.appendChild(barHost);
+  renderFilterBar();
+
+  if(!filterPanelOpen) return;
+
+  const panel = document.createElement('div');
+  panel.className = 'filter-panel';
+  FILTER_GROUPS.forEach(group=>{
+    const groupEl = document.createElement('div');
+    groupEl.className = 'filter-group';
+    groupEl.innerHTML = `<div class="filter-group-title">${esc(group)}</div>`;
+    const fields = document.createElement('div');
+    fields.className = 'filter-fields';
+
+    ADV_FILTER_DEFS.filter(d=>d.group===group).forEach(def=>{
+      if(def.type === 'text'){ fields.appendChild(buildTextFilterField(def)); return; }
+
+      const select = document.createElement('select');
+      const add = (value, text)=>{ const o = document.createElement('option'); o.value = value; o.textContent = text; select.appendChild(o); };
+      add('', 'All');
+
+      if(def.type === 'boolean'){ add('yes','Yes'); add('no','No'); }
+      else if(def.type === 'presence'){ add('yes','Recorded'); add(NONE,'Not recorded'); }
+      else {
+        let values;
+        if(def.type === 'bands') values = def.options;
+        else {
+          const set = new Set();
+          companies.forEach(c=>{ const v = def.getValue(c); if(has(v)) set.add(v); });
+          values = Array.from(set).sort((a,b)=>String(a).localeCompare(String(b),'en-GB'));
+        }
+        if(!values.length && def.type !== 'bands') return; // nothing synced for this field yet
+        values.forEach(v=>add(v, v));
+        if(!def.noNone) add(NONE, 'Not recorded');
+      }
+
+      select.value = advFilters[def.key] || '';
+      select.classList.toggle('active', !!select.value);
+      select.onchange = ()=>setFilter(def.key, select.value);
+
+      const wrap = document.createElement('label');
+      wrap.className = 'filter-field';
+      wrap.innerHTML = `<span>${esc(def.label)}</span>`;
+      wrap.appendChild(select);
+      fields.appendChild(wrap);
+    });
+
+    if(fields.children.length){
+      groupEl.appendChild(fields);
+      panel.appendChild(groupEl);
+    }
+  });
+  row.appendChild(panel);
+}
+
+function matchesAdvFilters(c){
+  return ADV_FILTER_DEFS.every(def=>{
+    const selected = advFilters[def.key];
+    if(!selected) return true;
+    if(def.type === 'text'){
+      const text = def.getText(c);
+      return selected === NONE ? !has(text) : textMatches(text, selected);
+    }
+    const v = def.getValue(c);
+    if(def.type === 'boolean') return selected === 'yes' ? !!v : !v;
+    if(def.type === 'presence') return selected === 'yes' ? !!v : !v;
+    if(selected === NONE) return !has(v);
+    return v === selected;
+  });
+}
+
+/* A clickable value on a client card: clicking it applies that filter instead of opening the client. */
+function fv(key, value, html, extraClass=''){
+  if(!has(value)) return html;
+  return `<button type="button" class="fv ${extraClass}" data-fk="${esc(key)}" data-fv="${esc(value)}" title="Filter by this">${html}</button>`;
+}
+
+/* ---------------- shared bits of markup ---------------- */
+function personHtml(contact, emptyText='No one assigned'){
+  if(!contact) return `<div class="person person--empty"><span class="avatar avatar--empty">?</span><div><div class="person-name muted">${emptyText}</div></div></div>`;
+  return `<div class="person">
+      <span class="avatar">${esc(initials(contact.name))}</span>
+      <div><div class="person-name">${esc(contact.name)}</div><div class="person-role">${esc(contact.role)}</div></div>
+    </div>`;
+}
+
+function subLine(c){
+  const bits = [];
+  if(c.segment) bits.push(esc(c.segment));
+  if(has(c.units)) bits.push(`${Number(c.units).toLocaleString('en-GB')} managed units`);
+  if(has(c.branches)) bits.push(`${c.branches} branch${c.branches>1?'es':''}`);
+  if(has(c.networkId)) bits.push(`Network ID ${esc(c.networkId)}`);
+  return bits.join(' · ');
+}
+
+/* ---------------- render: results list ---------------- */
+function renderResults(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const list = document.getElementById('resultsList');
+  const countEl = document.getElementById('resultsCount');
+  const moreWrap = document.getElementById('showMoreWrap');
+  list.innerHTML = '';
+  moreWrap.innerHTML = '';
+
+  const matches = companies.filter(c=>{
+    const routing = getRouting(c);
+    const searchOk = !q ||
+      (c.companyName||'').toLowerCase().includes(q) ||
+      String(c.networkId ?? '').includes(q) ||
+      teamNames(c).some(n=>n.toLowerCase().includes(q));
+    return searchOk && matchesFilter(c, routing) && matchesAdvFilters(c);
+  });
+
+  countEl.textContent = matches.length
+    ? `${matches.length.toLocaleString('en-GB')} client${matches.length===1?'':'s'}` + (matches.length > visibleCount ? `, showing the first ${visibleCount}` : '')
+    : '';
+
+  if(matches.length===0){
+    list.innerHTML = `<div class="empty-state">No matching client found. Try a different search, or remove a filter or two.</div>`;
+    return;
+  }
+
+  matches.slice(0, visibleCount).forEach(c=>{
+    const routing = getRouting(c);
+    const street = getStreetLane(c);
+    const accContact = getAccountingContact(c, routing);
+    const card = document.createElement('div');
+    card.className = 'result-card';
+    card.tabIndex = 0;
+    card.setAttribute('role','button');
+    card.onclick = e=>{
+      const f = e.target.closest('.fv');
+      if(f){ setFilter(f.dataset.fk, f.dataset.fv); return; }
+      showDetail(c.companyId);
+    };
+    card.onkeydown = e=>{ if(e.target !== card) return; if(e.key==='Enter' || e.key===' '){ e.preventDefault(); showDetail(c.companyId); } };
+
+    const sub = cardSubLine(c);
+    card.innerHTML = `
+      <div class="result-top">
+        <div class="result-title">
+          <div class="result-name">${esc(c.companyName)}</div>
+          ${sub ? `<div class="result-sub">${sub}</div>` : ''}
+        </div>
+        <div class="result-actions">
+          ${c.redFlag ? fv('redFlag', 'yes', `<span class="badge badge--flag">${FLAG_ICON}Additional support</span>`) : ''}
+          <span class="view-link">View client →</span>
+        </div>
+      </div>
+      ${tileStatusRow(c, street, routing)}
+      ${tileTeam(c, street, routing, accContact)}
+      ${accountLine(c)}
+    `;
+    list.appendChild(card);
+  });
+
+  if(matches.length > visibleCount){
+    const btn = document.createElement('button');
+    btn.className = 'show-more';
+    btn.textContent = `Show more (${(matches.length - visibleCount).toLocaleString('en-GB')} left)`;
+    btn.onclick = ()=>{ visibleCount += PAGE_SIZE; renderResults(); };
+    moreWrap.appendChild(btn);
+  }
+}
+
+function cardSubLine(c){
+  const bits = [];
+  if(c.segment) bits.push(fv('segment', c.segment, esc(c.segment)));
+  if(has(c.units)) bits.push(fv('units', unitBand(c.units), `${Number(c.units).toLocaleString('en-GB')} managed units`));
+  if(has(c.branches)) bits.push(fv('branches', branchBand(c.branches), `${c.branches} branch${c.branches>1?'es':''}`));
+  if(has(c.networkId)) bits.push(fv('networkId', 'yes', `Network ID ${esc(c.networkId)}`));
+  return bits.join(' · ');
+}
+
+function accountLine(c){
+  const a = acct(c);
+  const bits = [];
+  const software = softwareTokens(c);
+  if(software.length) bits.push(`<span><b>Previously:</b> ${software.map(t=>fv('previousSoftware', t, esc(t))).join(', ')}</span>`);
+  if(has(a.migration)) bits.push(`<span><b>Migration:</b> ${fv('migration', a.migration, esc(a.migration))}</span>`);
+  const banks = bankTokens(c);
+  if(banks.length) bits.push(`<span><b>Bank:</b> ${banks.map(t=>fv('bankProvider', t, esc(t))).join(', ')}</span>`);
+  return bits.length ? `<div class="account-line">${bits.join('')}</div>` : '';
+}
+
+/* Street and Accounting status, side by side, each with a short detail line (e.g. "Day 12 of 30"). */
+function tileStatusRow(c, street, routing){
+  const item = (title, label, tone, statusKey, statusValue, detail)=>{
+    const pill = `<span class="badge ${TONE_BADGE[tone]}">${esc(label)}</span>`;
+    const statusHtml = has(statusValue) ? fv(statusKey, statusValue, pill) : fv(statusKey, NONE, pill);
+    return `<div class="tile-status-item">
+        <span class="lane-label">${title}</span>
+        ${statusHtml}
+        ${detail ? `<span class="tile-status-detail">${esc(detail)}</span>` : ''}
+      </div>`;
+  };
+  // Spectre: a plain Yes / No, plus what they have when they are a Spectre client.
+  const sp = spec(c);
+  let spectrePill;
+  if(isSpectreClient(c)) spectrePill = fv('spectreClient', 'yes', `<span class="badge badge--spectre">Yes</span>`);
+  else if(isNoValue(sp.spectreClient)) spectrePill = fv('spectreClient', 'no', `<span class="badge badge--segment">No</span>`);
+  else spectrePill = fv('spectreClient', 'no', `<span class="badge badge--none">Not recorded</span>`);
+  const spectreItem = `<div class="tile-status-item">
+        <span class="lane-label">Spectre</span>
+        ${spectrePill}
+        ${isSpectreClient(c) && has(sp.productsSummary) ? `<span class="tile-status-detail">${esc(sp.productsSummary)}</span>` : ''}
+      </div>`;
+  return `<div class="tile-status">
+      ${item('Street', street.label, street.tone, 'streetStatus', c.streetStatus, street.detail)}
+      ${item('Accounting', routing.label, routing.tone, 'accountingStatus', routing.label, routing.empty ? '' : routing.detail)}
+      ${spectreItem}
+    </div>`;
+}
+
+/* One person on the tile. Clicking filters by them; an empty one filters for "not assigned". */
+function teamCell({label, raw, key, value, goTo=false, inline=false}){
+  const name = cleanName(raw);
+  const cls = 'team-cell' + (inline ? ' team-cell--inline' : '');
+  if(!name){
+    return fv(key, NONE, `<div class="${cls} is-empty" title="Nobody recorded. Click to find clients with no ${esc(label)}.">
+        <div class="team-cell-label"><span>${esc(label)}</span></div>
+        <div class="person"><span class="avatar avatar--empty">?</span><div class="person-name muted">Not assigned</div></div>
+      </div>`, 'fv--block');
+  }
+  const inactive = isInactiveName(raw);
+  return fv(key, value ?? name, `<div class="${cls}${goTo ? ' is-goto' : ''}">
+      <div class="team-cell-label"><span>${esc(label)}</span>${goTo ? '<span class="goto-tag" title="The person to speak to first">Go-to</span>' : ''}</div>
+      <div class="person">
+        <span class="avatar">${esc(initials(name))}</span>
+        <div><div class="person-name">${esc(name)}</div>${inactive ? '<div class="person-role">No longer active</div>' : ''}</div>
+      </div>
+    </div>`, 'fv--block');
+}
+
+/* The whole client team at a glance: Street CSM, Accounting Owner, Onboarding Specialist and BDM. */
+function tileTeam(c, street, routing, accContact){
+  const streetRole = street.contact && street.contact.role;
+  const accRole = (!routing.empty && accContact) ? accContact.role : null;
+  const spectre = isSpectreClient(c);
+  return `<div class="team-strip${spectre ? ' team-strip--5' : ''}">
+      ${teamCell({label:'Street CSM', raw:c.csmStreet, key:'csmStreet', goTo:streetRole === 'Customer Success Manager'})}
+      ${teamCell({label:'Accounting Owner', raw:c.accountingOwner, key:'accountingOwner', goTo:accRole === 'Accounting Owner'})}
+      ${teamCell({label:'Onboarding Specialist', raw:c.onboardingSpecialist, key:'onboardingSpecialist', goTo:streetRole === 'Onboarding Specialist'})}
+      ${teamCell({label:'BDM', raw:acct(c).bdm, key:'bdm'})}
+      ${spectre ? teamCell({label:'Spectre CSM', raw:spec(c).csmSpectre, key:'csmSpectre', value:spec(c).csmSpectre}) : ''}
+    </div>`;
+}
+
+/* ---------------- render: detail view ---------------- */
+function showDetail(id, {keepScroll=false} = {}){
+  const c = companies.find(x=>x.companyId===id);
+  if(!c) return;
+  currentDetailId = id;
+  const routing = getRouting(c);
+  const street = getStreetLane(c);
+  const accContact = getAccountingContact(c, routing);
+  const team = getClientTeam(c, street.contact, routing.empty ? null : accContact);
+  const content = document.getElementById('detailContent');
+
+  let progressBar = '';
+  if(routing.dayNum!==undefined){
+    const pct = Math.max(0, Math.min(100, Math.round((routing.dayNum/30)*100)));
+    progressBar = `<div class="banner-progress"><div class="banner-progress-fill" style="width:${pct}%"></div></div>`;
+  }
+
+  const projectUrl = getRocketlaneProjectUrl(c, routing.tone);
+  const ctaHtml = (routing.cta && projectUrl)
+    ? `<a class="banner-cta" href="${esc(projectUrl)}" target="_blank" rel="noopener">${routing.cta} ↗</a>` : '';
+
+  const sub = subLine(c);
+
+  let html = `
+    <div class="detail-head">
+      <div>
+        <h2>${esc(c.companyName)}</h2>
+        ${sub ? `<div class="result-sub">${sub}</div>` : ''}
+      </div>
+    </div>
+
+    ${c.redFlag ? `<div class="flag-strip">${FLAG_ICON}Additional support required. Check the notes below before responding.</div>` : ''}
+
+    <h3 class="section-title">Where they are and who to speak to</h3>
+    <div class="lanes lanes--detail">
+      <div class="lane-card tone-${street.tone}">
+        <div class="lane-card-top">
+          <span class="lane-label">Street</span>
+          <div class="lane-status">${esc(street.label)}</div>
+          ${street.detail ? `<div class="lane-detail">${esc(street.detail)}</div>` : ''}
+        </div>
+        <div class="lane-contact">
+          <div class="lane-contact-label">Go-to contact</div>
+          ${personHtml(street.contact)}
+        </div>
+        ${street.guidance ? `<div class="whattodo"><strong>What should you do?</strong>${esc(street.guidance)}</div>` : ''}
+      </div>
+
+      <div class="lane-card tone-${routing.tone}">
+        <div class="lane-card-top">
+          <span class="lane-label">Accounting</span>
+          <div class="lane-status">${esc(routing.label)}</div>
+          ${routing.detail ? `<div class="lane-detail">${esc(routing.detail)}</div>` : ''}
+          ${progressBar}
+        </div>
+        ${routing.empty ? `<div class="whattodo">No Accounting record found for this client. Treat any Accounting questions as a new enquiry.</div>` : `
+        <div class="lane-contact">
+          <div class="lane-contact-label">Go-to contact</div>
+          ${personHtml(accContact)}
+        </div>
+        ${routing.guidance ? `<div class="whattodo"><strong>What should you do?</strong>${esc(routing.guidance)}</div>` : ''}
+        ${ctaHtml}`}
+      </div>
+    </div>
+
+    <h3 class="section-title">Client team</h3>
+    ${team.length ? `<div class="team-grid">
+      ${team.map(p=>`
+        <div class="team-card ${p.current ? 'is-current' : ''}">
+          <span class="avatar">${esc(initials(p.name))}</span>
+          <div class="team-text">
+            <div class="person-name">${esc(p.name)}</div>
+            <div class="person-role">${p.roles.map(esc).join('<br>')}</div>
+            ${p.current ? '<span class="current-tag">Go-to contact</span>' : ''}
+          </div>
+        </div>`).join('')}
+    </div>` : `<div class="empty-inline">No team members recorded in Rocketlane for this client.</div>`}
+
+    <h3 class="section-title">Full details</h3>
+    <div class="panel-grid">
+      <div class="panel panel--account">
+        <h3>Account details</h3>
+        ${row('Business Development Manager (Sales)', val(acct(c).bdm))}
+        ${row('Approximate MRR', val(fmtMoney(acct(c).approxMrr)))}
+        ${has(acct(c).previousSoftware) || (!has(acct(c).previousCrm) && !has(acct(c).previousAccountingSoftware))
+            ? row('Previous CRM / Accounting Software', val(acct(c).previousSoftware)) : ''}
+        ${has(acct(c).previousCrm) ? row('Previous CRM', esc(acct(c).previousCrm)) : ''}
+        ${has(acct(c).previousAccountingSoftware) ? row('Previous Accounting Software', esc(acct(c).previousAccountingSoftware)) : ''}
+        ${row('Migration', has(acct(c).migration)
+            ? esc(acct(c).migration) + (acct(c).migrationSource === 'project' ? ' <span class="muted">(from project Customer Type)</span>' : '')
+            : val(null))}
+        ${row('Bank Provider', val(acct(c).bankProvider))}
+      </div>
+      <div class="panel">
+        ${panelHead('Street', c.agentLiveWithStreet, 'Live with Street')}
+        <div class="key-facts">
+          ${row('Street Status', statusPill(c.streetStatus, street.tone))}
+          ${row('Live with Street', livePill(c.agentLiveWithStreet))}
+          ${row('Street Go Live Date', val(fmtDate(c.streetGoLiveDate)))}
+        </div>
+        ${row('Street Network ID', val(c.networkId))}
+        ${row('Street Usage', val(c.streetUsage))}
+        ${row('Segment / Business Size', val(c.segment))}
+      </div>
+      <div class="panel">
+        ${panelHead('Accounting', c.agentLiveWithAccounting, 'Live with Accounting')}
+        <div class="key-facts">
+          ${row('Accounting Status', statusPill(c.accountingStatus, accountingStatusTone(c.accountingStatus)))}
+          ${row('Live with Accounting', livePill(c.agentLiveWithAccounting))}
+          ${row('Accounting Go Live Date', val(fmtDate(c.goLiveDate)))}
+          ${c.onboardingProject && c.onboardingProject.targetGoLive ? row('Target Go Live Date', esc(fmtDate(c.onboardingProject.targetGoLive))) : ''}
+        </div>
+        ${row('Internal Accounting Status', val(c.internalStatusTag))}
+        ${row('Client Accounting Enabled', yesNo(c.clientAccountingEnabled))}
+        ${row('Street Payments Client', yesNo(c.streetPayments && c.streetPayments.customer))}
+        ${c.streetPayments && c.streetPayments.customer ? row('Street Payments Verification', val(c.streetPayments.verificationStatus)) : ''}
+        ${row('Accounting Restart', val(c.restart && c.restart.status))}
+      </div>
+      ${spectrePanel(c)}
+  `;
+
+  if(c.reconciliation){
+    const r = c.reconciliation;
+    html += `
+      <div class="panel">
+        <h3>Reconciliation</h3>
+        ${row('Status', val(r.status))}
+        ${row('Route', val(r.route))}
+        ${row('Specialist', val(r.specialist))}
+        ${row('Date Raised', val(fmtDate(r.dateRaised)))}
+        ${row('Review Call', val(r.reviewCallBooked))}
+        ${row('Current Difference', val(r.currentDifference))}
+        ${row('Outcome', val(r.outcome))}
+      </div>`;
+  }
+  if(hasRealRestart(c)){
+    html += `
+      <div class="panel">
+        <h3>Accounting Restart</h3>
+        ${row('Status', val(c.restart.status))}
+        ${row('Route', val(c.restart.route))}
+        ${row('Reason', val(c.restart.reason))}
+        ${row('Restart Date', val(fmtDate(c.restart.date)))}
+      </div>`;
+  }
+  if(c.optOut){
+    html += `
+      <div class="panel">
+        <h3>Opt-Out</h3>
+        ${row('Type', val(c.optOut.type))}
+      </div>`;
+  }
+
+  const t = c.training || {};
+  html += `
+      <div class="panel">
+        <h3>Product Training</h3>
+        ${row('Training Status', val(t.status === 'Not recorded' ? null : t.status))}
+        ${row('Last Trainer', val(t.trainer))}
+        ${row('Last Training Date', val(fmtDate(t.lastDate)))}
+        ${row('Training Completed', yesNo(t.completed))}
+        ${row('Modules Covered', val(t.modules))}
+        ${row('Training Formats', val(t.formats))}
+      </div>
+    </div>
+  `;
+
+  if(c.recentMessages && c.recentMessages.length){
+    html += `
+      <div class="conversation-section">
+        <h3 class="conversation-title">Recent client conversation</h3>
+        ${c.recentMessages.map(m => `
+          <div class="conversation-message">
+            <div class="conversation-message-date">${m.createdAt ? fmtDate(m.createdAt) : ''}</div>
+            <div class="conversation-message-body">${m.content || '(no content)'}</div>
+          </div>
+        `).join('')}
+      </div>`;
+  }
+
+  if(c.recentEngagementNotes && c.recentEngagementNotes.length){
+    html += `
+      <div class="conversation-section">
+        <h3 class="conversation-title">Recent engagements</h3>
+        ${c.recentEngagementNotes.map(n => `
+          <div class="conversation-message">
+            <div class="conversation-message-date">${n.createdAt ? fmtDate(n.createdAt) : ''}${n.title ? ' · ' + esc(n.title) : ''}</div>
+            <div class="conversation-message-body">${n.text || '(no content)'}</div>
+          </div>
+        `).join('')}
+      </div>`;
+  }
+
+  const noteEntries = [
+    ['Notes', c.internalNotes && c.internalNotes.general],
+    ['Reconciliation Notes', c.reconciliation ? c.reconciliation.notes : ''],
+    ['Opt-Out Reason', c.optOut ? c.optOut.reason : '']
+  ].filter(([,v])=>has(v));
+
+  html += `<h3 class="section-title">Internal notes</h3><div class="notes-section">`;
+  if(noteEntries.length){
+    noteEntries.forEach(([label,v])=>{
+      html += `<details class="note" open><summary>${label}</summary><div class="note-body">${v}</div></details>`;
+    });
+  } else {
+    html += `<div class="empty-inline">No internal notes recorded.</div>`;
+  }
+  html += `</div>`;
+
+  content.innerHTML = html;
+  document.getElementById('lookup-view').style.display = 'none';
+  document.getElementById('detail-view').style.display = 'block';
+  if(!keepScroll) window.scrollTo(0,0);
+}
+
+/* Spectre tile: everything from the Account record's Spectre fields. */
+function spectrePanel(c){
+  const s = spec(c);
+  const client = s.spectreClient;
+  const headPill = isYesValue(client)
+    ? `<span class="live-pill is-live">✓ Spectre client</span>`
+    : isNoValue(client)
+      ? `<span class="live-pill is-not-live">Not a Spectre client</span>`
+      : `<span class="live-pill is-not-live">Not recorded</span>`;
+  return `
+      <div class="panel panel--spectre">
+        <div class="panel-head"><h3>Spectre</h3>${headPill}</div>
+        <div class="key-facts">
+          ${row('Spectre Client', spectrePill(client))}
+          ${row('Customer Success Manager (Spectre)', val(s.csmSpectre))}
+        </div>
+        ${row('Spectre products (summary)', val(s.productsSummary))}
+        ${row('Spectre Sales', spectrePill(s.sales))}
+        ${row('Spectre Lettings', spectrePill(s.lettings))}
+        ${row('Spectre Social', spectrePill(s.social))}
+        ${row('Spectre Email', spectrePill(s.email))}
+        ${row('Spectre Property Reports', spectrePill(s.propertyReports))}
+        ${row('HubSpot record (Spectre Deal)', hubspotHtml(s.hubspotDeal))}
+      </div>`;
+}
+
+/* Panel title with a "Live" / "Not live yet" pill so it's visible at a glance. */
+function panelHead(title, isLive, liveText){
+  return `<div class="panel-head">
+      <h3>${title}</h3>
+      <span class="live-pill ${isLive ? 'is-live' : 'is-not-live'}">${isLive ? '✓ ' + liveText : 'Not live yet'}</span>
+    </div>`;
+}
+function livePill(isLive){
+  return `<span class="live-pill live-pill--sm ${isLive ? 'is-live' : 'is-not-live'}">${isLive ? 'Yes' : 'No'}</span>`;
+}
+function statusPill(text, tone){
+  return has(text) ? `<span class="badge ${TONE_BADGE[tone] || 'badge--segment'}">${esc(text)}</span>` : val(null);
+}
+function accountingStatusTone(s){
+  if(s === 'Live') return 'live';
+  if(s === 'Onboarding') return 'onboarding';
+  return 'neutral';
+}
+
+function row(label, valueHtml){
+  return `<div class="field-row"><span class="field-label">${label}</span><span class="field-value">${valueHtml}</span></div>`;
+}
+
+function showLookup(){
+  currentDetailId = null;
+  document.getElementById('detail-view').style.display = 'none';
+  document.getElementById('lookup-view').style.display = 'block';
+}
+
+
+/* Rocketlane doesn't publish a documented project URL format, and we must never
+   fabricate one. Once the real pattern is confirmed, the sync script can fill in
+   rocketlaneLinks and the "Open ... Project" button appears automatically. Until then
+   the button is simply hidden rather than showing a dead "(link unavailable)" button. */
+function getRocketlaneProjectUrl(company, tone){
+  if(!company.rocketlaneLinks) return null;
+  if(tone === 'recon') return company.rocketlaneLinks.reconciliationProject || null;
+  if(tone === 'restart' || tone === 'onboarding' || tone === 'recent') return company.rocketlaneLinks.accountingProject || null;
+  return null;
+}
+
+loadData();
+
+</script>
+<script>
+/* Street shell for the Support Hub: top navigation, view menus, page title, mobile menu */
+(function(){
+  'use strict';
+  var GROUPS = [
+    { label:'Accounting status', keys:['onboarding','recent','recon','restart','slow','live','optout'] },
+    { label:'Other views', keys:['flag','streetOnboarding','spectre'] }
+  ];
+  var DOT = { onboarding:'#7C9BF0', recent:'#E3A33B', recon:'#E5677C', restart:'#9C90F5', slow:'#B8A88A', live:'#2FA8A0',
+              optout:'#6E7080', flag:'#F08A4B', streetOnboarding:'#a1a1aa', spectre:'#4AA8D8' };
+  var CARET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  var EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+  function labelFor(key){ var f = filters.find(function(x){ return x.key===key; }); return f ? f.label : 'All'; }
+  var SHORT = { onboarding:'Onboarding', live:'Live' };
+  function viewTitle(key){ return key==='all' ? 'All clients' : labelFor(key); }
+  function navLabel(key){ return SHORT[key] || viewTitle(key); }
+
+  function countFor(key, routed){
+    if(key==='all') return routed.length;
+    var n=0;
+    routed.forEach(function(r){
+      var c=r.c, t=r.t;
+      if(key==='flag' ? c.redFlag : key==='streetOnboarding' ? c.streetStatus==='Onboarding' : key==='spectre' ? isSpectreClient(c) : t===key) n++;
+    });
+    return n;
+  }
+
+  function renderNav(){
+    var host = document.getElementById('stNavViews'); if(!host) return;
+    var routed = [];
+    try{ routed = companies.map(function(c){ var t=null; try{ t=getRouting(c).tone; }catch(e){} return {c:c,t:t}; }); }catch(e){}
+    var onList = currentDetailId===null;
+    var html = '<button class="nav-link'+((activeFilter==='all' && onList) ? ' active' : '')+'" data-view="all">All clients</button>';
+    GROUPS.forEach(function(g){
+      var groupActive = onList && g.keys.indexOf(activeFilter) !== -1;
+      html += '<div class="nav-group"><button class="nav-link nav-trigger'+(groupActive ? ' active' : '')+'" aria-haspopup="true" aria-expanded="false">'+g.label+CARET+'</button>'+
+              '<div class="flyout" role="menu" data-label="'+g.label+'">';
+      g.keys.forEach(function(k){
+        var active = (activeFilter===k && onList) ? ' active' : '';
+        var n = routed.length ? countFor(k, routed).toLocaleString('en-GB') : '';
+        html += '<button class="flyout-item'+active+'" role="menuitem" data-view="'+k+'"><span class="st-dot" style="background:'+DOT[k]+'"></span>'+
+                '<span>'+navLabel(k)+'</span><span class="flyout-count">'+n+'</span></button>';
+      });
+      html += '</div></div>';
+    });
+    html += '<a class="nav-link" href="https://intercom.help/streetcouk/en/" target="_blank" rel="noopener">Help Centre'+EXT+'</a>';
+    host.innerHTML = html;
+  }
+
+  function closeMenus(){
+    document.querySelectorAll('.nav-group.is-open').forEach(function(g){
+      g.classList.remove('is-open');
+      var t = g.querySelector('.nav-trigger'); if(t) t.setAttribute('aria-expanded','false');
+    });
+  }
+  function setTitle(t){ var el=document.getElementById('stPageTitle'); if(el) el.textContent=t; document.title = t + ' | Street Support Hub'; }
+
+  document.addEventListener('click', function(e){
+    var trig = e.target.closest && e.target.closest('.nav-trigger');
+    if(trig){
+      var group = trig.parentElement, wasOpen = group.classList.contains('is-open');
+      closeMenus();
+      if(!wasOpen){ group.classList.add('is-open'); trig.setAttribute('aria-expanded','true'); }
+      return;
+    }
+    var b = e.target.closest && e.target.closest('[data-view]');
+    if(b && b.closest('#stNavViews')){
+      activeFilter = b.getAttribute('data-view');
+      if(currentDetailId!==null) showLookup();
+      resetPaging(); renderChips(); renderResults();
+      window.scrollTo({top:0});
+      closeMenus(); stCloseMobileNav();
+      return;
+    }
+    if(!(e.target.closest && e.target.closest('.nav-group'))) closeMenus();
+  });
+
+  function wrap(name, after){
+    var orig = window[name]; if(typeof orig!=='function' || orig._st) return;
+    var w = function(){ var r = orig.apply(this, arguments); try{ after.apply(this, arguments); }catch(e){} return r; };
+    w._st = true; window[name] = w;
+  }
+  wrap('renderChips', function(){ renderNav(); if(currentDetailId===null) setTitle(viewTitle(activeFilter)); });
+  wrap('showDetail', function(id){
+    var c = companies.find(function(x){ return x.companyId===id; });
+    if(c) document.title = (c.companyName || 'Client') + ' | Street Support Hub';
+    renderNav();
+    if(!arguments[1] || !arguments[1].keepScroll) window.scrollTo({top:0});
+  });
+  wrap('showLookup', function(){ setTitle(viewTitle(activeFilter)); renderNav(); });
+
+  window.stToggleMobileNav = function(){
+    var on = document.body.classList.toggle('st-nav-open');
+    var b = document.getElementById('stMenuBtn'); if(b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+  };
+  window.stCloseMobileNav = function(){
+    document.body.classList.remove('st-nav-open');
+    var b = document.getElementById('stMenuBtn'); if(b) b.setAttribute('aria-expanded','false');
+  };
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeMenus(); stCloseMobileNav(); } });
+  renderNav();
+})();
+</script>
+</body>
+</html>
